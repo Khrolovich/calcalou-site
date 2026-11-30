@@ -1,14 +1,14 @@
 {
   "title": "Terms of Use for Calcalou",
   "description": "The terms for using Calcalou, the calorie and protein tracker: subscriptions, AI estimates, acceptable use, your content, account deletion and liability.",
-  "updated": "Last updated 18 November 2026",
+  "updated": "Last updated 27 November 2026",
   "sections": [
     ["Who we are and what you agree to", [
       "Calcalou (the app, \"Calcalou\") and the website calcalou.com are developed and operated by Vladimir Khrolovich, an independent developer (\"we\", \"us\"). By downloading Calcalou, creating an account or using the app or the website, you agree to these Terms. If you do not agree, do not use them.",
       "These Terms work together with our [Privacy Policy](/privacy/). Where a feature or an app version is described, it applies to the version available to you."
     ]],
     ["Eligibility and your account", [
-      "Calcalou is for people aged 13 and over, subject to the age requirements in your country. AI photo scans and Premium purchases are for people aged 18 and over, and only where they are offered.",
+      "Calcalou is for people aged 13 and over, subject to the age requirements in your country. AI estimates from a photo or a typed description, and Premium purchases, are for people aged 18 and over, and only where they are offered.",
       "Sign-in is required. You are responsible for keeping your sign-in details secure and for everything done under your account. Give accurate information and tell us if you think your account has been misused."
     ]],
     ["Not medical advice", [
@@ -16,7 +16,7 @@
       "Talk to a qualified health professional before you change your diet, start an exercise or weight programme, or if you are pregnant, have a medical condition or an eating disorder, or are under 18. Never ignore or delay professional advice because of something in Calcalou."
     ]],
     ["AI and food data are estimates", [
-      "AI photo scans and food, barcode and nutrition data are approximate. Portions, oils, sauces and mixed dishes are especially hard to judge, and product data from third parties can be incomplete or wrong. A missing value is not zero.",
+      "AI estimates from a photo or a typed description, food search results, and barcode and nutrition data are approximate. Portions, oils, sauces and mixed dishes are especially hard to judge, and product data from third parties can be incomplete or wrong. A missing value is not zero.",
       "Check labels and weighed amounts when accuracy matters, and review and edit every result before you save it. We do not guarantee that any estimate or data is accurate, complete or suitable for your purpose. You decide what to log and what to do with it."
     ]],
     ["Subscriptions and purchases", [
@@ -29,7 +29,7 @@
       "We may limit, suspend or end access if you break these Terms or if we must do so by law."
     ]],
     ["Your content", [
-      "What you enter or upload, such as diary entries, goals, photos and settings, stays yours. You give us a worldwide, non-exclusive licence to store, process and display it only as needed to run and improve Calcalou for you, including sending a photo to an AI service when you ask for a scan, as described in the [Privacy Policy](/privacy/).",
+      "What you enter or upload, such as diary entries, goals, photos and settings, stays yours. You give us a worldwide, non-exclusive licence to store, process and display it only as needed to run and improve Calcalou for you, including sending a photo or a meal description to an AI service when you ask for an estimate, and a food name to food databases when you search, as described in the [Privacy Policy](/privacy/).",
       "You are responsible for your content and promise that you have the right to submit it."
     ]],
     ["Our rights", [

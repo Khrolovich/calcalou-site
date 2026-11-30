@@ -5,7 +5,7 @@ permalink: /privacy/
 
 # Privacy Policy for Calcalou Calorie Tracker
 
-**Last updated:** 2026-11-21
+**Last updated:** 2026-11-27
 
 **Applies to:** Calcalou Calorie Tracker for iOS and Android, version 1.1 and later
 
@@ -111,6 +111,21 @@ In version 1.1, if analytics is switched on (see 3.4), the name of the first rec
 is also sent to Firebase Analytics as an event parameter. From version 1.2 it is not: the
 analytics event says only whether the scan succeeded.
 
+From version 1.9 you can also describe a meal in words on the Add Entry screen and ask for
+an AI estimate. The same field also searches the food databases as you type (see 3.19), so
+a description you type is sent there too, before you ask for an estimate. Only when you tap
+the AI estimate does the text, with the app language, go to the third-party AI service
+providers through our server, after the same consent as for photos. Our server does not keep
+that text after the request, and it is not written to our logs. If you save the result, the
+description is saved as the entry's note in your diary, like any note. The usage counter, technical log and server
+logs above apply to these requests too. Adults signed in with an account who have no Premium
+get a few free text estimates in any rolling 24 hours (currently 3), where Premium is offered;
+the request then also carries your store country, as described in 3.15. For this limit our
+server keeps one record per account (`text_estimates`): your account ID and the times of your
+recent estimates and attempts, never the text. It expires 24 hours after your last estimate
+or attempt (Google then removes expired records, usually within a further 24 hours), and it
+is deleted with your account.
+
 ### 3.4 Usage analytics (optional, off unless you allow it)
 
 We ask for analytics consent in the app on first use, and you can change the answer at any
@@ -133,6 +148,10 @@ Crash and error reports are collected by Firebase Crashlytics (Google) in releas
 versions of the app so that we can fix crashes. A report contains the error and stack
 trace, device model, OS and app version, and a Crashlytics installation identifier. It
 does not contain your food log or your photos.
+
+From version 1.9 crashes are reported only after you allow usage analytics (3.4), and
+reporting stops when you switch it off; if you decline, reports stored on the device are
+deleted unsent. A crash from an earlier version may still be sent the first time 1.9 starts.
 
 Please note: in versions 1.1 to 1.3 crash reporting is **not** governed by the analytics switch —
 it is active in the released app. If you would rather it were not, write to
@@ -248,8 +267,16 @@ on in **Profile**, and the app works the same without it. With your permission i
   burned") and, from version 1.8, if you choose to count them, resting calories and related
   energy data such as "Resting Energy", "Total calories burned" and "Basal metabolic rate". It
   uses them to show the calories you burned on the main screen and count them towards your
-  day. The daily figures are kept on your device for up to 90 days, so a finished day keeps its value;
-  they are not uploaded, and they are cleared when you turn the connection off. Whether a
+  day. The daily figures are kept on your device for up to 90 days, so a finished day keeps its value,
+  and are cleared when you turn the connection off. From version 1.9, health and fitness data you
+  choose to sync is stored in your account to show it on your other devices: if you agree when
+  you turn the connection on, the one device where it is on (only one at a time) stores its daily
+  totals (active and resting calories per day, the time of the last update and the kind of
+  device, for example "iPhone") in your Calcalou account, together with a randomly generated
+  installation identifier, the consent time and version, the sync time, and an estimate of the day's resting
+  calories. Individual samples, workouts and your weight are not uploaded. The synced totals and
+  their sync details are kept in your account until you turn the connection off on any of
+  your devices or delete your account; they are deleted then. Whether a
   day met your goal can depend on them, and the streaks, achievements and challenges built
   from those days sync with your account (3.2);
 - **reads** your most recent weight from the last 30 days ("Weight" / "Body Mass"), to
@@ -415,6 +442,30 @@ The website has no accounts and sets no cookies of its own.
 Legal basis: legitimate interests (Art. 6(1)(f)) — delivering the site and knowing which
 pages and channels bring visitors.
 
+### 3.19 Food search (version 1.9 and later)
+
+When you type in the food field of the Add Entry screen (a food name or a meal description),
+the app sends the text, after a short pause and once it has at least two characters, with
+the app language to our server function (Firebase Cloud Functions, region `us-central1`). Our
+server looks the text up in two public food databases: Open Food Facts
+(search.openfoodfacts.org, see 3.14), which receives the search text, the language and our
+app name and version, and FoodData Central of the U.S. Department of Agriculture
+(api.nal.usda.gov), which receives the search text with our API key. Neither receives your
+account ID, your IP address or your diary. Each is an
+independent controller of what it receives; see
+[https://world.openfoodfacts.org/privacy](https://world.openfoodfacts.org/privacy) and
+[https://www.usda.gov/privacy-policy](https://www.usda.gov/privacy-policy).
+
+To answer the same search faster, our server keeps the results under a one-way hash of the
+language and the search text, without any account ID; they expire after 30 days. To prevent
+abuse it counts searches per account under a one-way hash of your account ID; these counters
+expire after one minute. Google removes expired records, usually within a further 24 hours.
+The search text is not written to our logs. The app also keeps the results of up to 100
+recent searches, with their search text, on your device to show them faster; results older
+than 7 days are not shown, and this cache is removed when newer searches replace it or when
+you remove the app. If you log a food you found, it is saved as a normal diary entry. Legal
+basis: performance of a contract (Art. 6(1)(b)); the search is made only when you type.
+
 ## 4. Why we process this data, and on what legal basis
 
 For users in the EEA and the UK, the GDPR requires us to name a legal basis for each
@@ -423,18 +474,19 @@ purpose:
 | Purpose | Data | Legal basis (GDPR Art. 6) |
 |---|---|---|
 | Create and run your account, sync your log across devices | Account data, your log and goals (3.2, 3.11) | Performance of a contract (Art. 6(1)(b)) |
-| Recognise food in a photo you submit | Photo (or the text read from a menu or label), locale | Performance of a contract (Art. 6(1)(b)) for the subscription feature; the photo is only ever sent at your request |
-| Enforce the daily scan limit, prevent abuse, keep the service secure | Usage counter, technical log | Legitimate interests (Art. 6(1)(f)) — running the service sustainably |
+| Recognise food in a photo you submit, or estimate a meal you describe | Photo (or the text read from a menu or label), or the meal description you typed (3.3), locale | Performance of a contract (Art. 6(1)(b)), for the subscription feature and for a free scan or free text estimate you request; the photo or text is only ever sent at your request |
+| Enforce the daily scan limit and the free text-estimate limit, prevent abuse, keep the service secure | Usage counter, technical log, text-estimate record (3.3), hashed search counters (3.19) | Legitimate interests (Art. 6(1)(f)) — running the service sustainably |
 | Manage your subscription and restore purchases | Purchase data | Performance of a contract (Art. 6(1)(b)) |
 | Usage analytics | Analytics events | Consent (Art. 6(1)(a)) — the in-app switch |
 | Personalised advertising (versions up to 1.6 only) | Advertising identifier, ad interactions | Consent (Art. 6(1)(a)) — the UMP form and, on iOS, ATT |
 | Non-personalised advertising | Limited device and ad data | Legitimate interests (Art. 6(1)(f)) — funding a free app |
-| Crash and stability reports | Diagnostic data | Legitimate interests (Art. 6(1)(f)) — keeping the app working |
+| Crash and stability reports | Diagnostic data | Legitimate interests (Art. 6(1)(f)) — keeping the app working; from 1.9 consent (Art. 6(1)(a)) — the in-app switch |
 | Answering a support request or a report about an AI result | The request described in 3.6 | Performance of a contract (Art. 6(1)(b)); the optional photo only because you attached it |
 | Keeping push delivery possible | Device push token | Legitimate interests (Art. 6(1)(f)); showing notices and reminders needs the OS notification permission |
 | Check your age and keep Calcalou for people old enough; from version 1.7, show ads only to adults | Year of birth, age-check result (3.12) | Legitimate interests (Art. 6(1)(f)) — complying with children's data rules and not showing ads to minors; for the base-burn calculator, performance of a contract (Art. 6(1)(b)) |
 | Invites and rewards | Invite code, invite records, optional first name (3.13) | Performance of a contract and legitimate interests (Art. 6(1)(b), (f)) — preventing abuse; consent (Art. 6(1)(a)) for showing a first name |
 | Look up a barcode | Barcode number, IP address (3.14) | Performance of a contract (Art. 6(1)(b)) — the lookup is only made at your request |
+| Search the food databases | Search text, app language (3.19) | Performance of a contract (Art. 6(1)(b)) — the search is only made at your request |
 | Confirm that requests come from the genuine app | Device-check token (3.16) | Legitimate interests (Art. 6(1)(f)) — keeping the service secure |
 | Deliver the website and count visits | IP address and browser details, visit statistics, campaign tokens (3.18) | Legitimate interests (Art. 6(1)(f)) — running the site and knowing which pages and channels bring visitors |
 
@@ -447,8 +499,8 @@ you control personalisation through the consent form and, on iOS, ATT.
 
 | Recipient | What they receive | Role | Where |
 |---|---|---|---|
-| Google (Firebase Authentication, Firestore, Cloud Functions, Remote Config, Cloud Messaging) | Account data, your synced log and goals, AI scan requests | Processor | United States (`us-central1`) |
-| Third-party AI service providers | Food photos, or text read from a menu or label, submitted for recognition | Processor | United States and other countries where they operate |
+| Google (Firebase Authentication, Firestore, Cloud Functions, Remote Config, Cloud Messaging) | Account data, your synced log and goals, AI scan requests, food searches | Processor | United States (`us-central1`) |
+| Third-party AI service providers | Food photos, text read from a menu or label, or a meal description you typed, submitted for recognition | Processor | United States and other countries where they operate |
 | Google (Firebase Analytics, Crashlytics) | Analytics events, crash reports | Processor | United States |
 | Google (AdMob) | Device or installation identifiers (on Android including the Advertising ID), IP address and approximate location, device and app information, ad interaction data (3.8) | Independent controller | United States |
 | RevenueCat, Inc. | Subscription status and receipts | Processor | United States |
@@ -459,7 +511,8 @@ you control personalisation through the consent form and, on iOS, ATT.
 | Google (YouTube) | IP address and browser details when a page shows a video preview, and when you play a video | Independent controller | United States |
 | Google (Gmail) | Our email replies to you, and anything you email us | Processor | United States |
 | Apple / Google Play | Your payment; we receive only the subscription status | Independent controllers | Per their own policies |
-| Open Food Facts | Barcode you look up, IP address, app name and version | Independent controller | France |
+| Open Food Facts | Barcode you look up, IP address, app name and version (3.14); from 1.9, food search text, language and app name and version, sent by our server (3.19) | Independent controller | France |
+| U.S. Department of Agriculture (FoodData Central) | Food search text, sent by our server (3.19) | Independent controller | United States |
 | Resend | Support-alert emails to our own inbox, with no personal content | Processor | United States |
 | Apple (App Attest) and Google (Play Integrity), via Firebase App Check | Attestation data about the app and device | Independent controllers | Per their own policies |
 
@@ -479,10 +532,10 @@ can ask us for details at support@calcalou.com.
 |---|---|
 | Account and synced log | Until you delete your account (see section 9) |
 | Local data on your device | Until you delete it in the app or remove the app |
-| Calories burned read from Apple Health or Health Connect (active and resting calories, total calories burned, basal metabolic rate) | On your device only, up to 90 days; cleared when you turn the connection off |
+| Calories burned read from Apple Health or Health Connect (active and resting calories, total calories burned, basal metabolic rate) | On your device, up to 90 days. From 1.9, if you agreed: the daily totals of the syncing device also in your account, kept until you turn the connection off or delete your account |
 | Weight read from Apple Health or Health Connect | Not stored: used on the device to pre-fill the calculator or calculate your protein goal, then discarded |
 | Protein goal (grams per day, grams per kilogram, how it was set) | Until you change it or delete your account |
-| Food photos and menu or label text sent for AI recognition | Not stored by us — held in memory for the duration of the recognition request only; the AI service providers may keep them for up to 90 days (see 3.3) |
+| Food photos, menu or label text and typed meal descriptions sent for AI recognition | Not stored by us — held in memory for the duration of the recognition request only; the AI service providers may keep them for up to 90 days (see 3.3) |
 | AI usage counter (`ai_quota`) | 7 days, then deleted automatically |
 | AI technical log (`ai_recognition_logs`) | Deleted automatically by a retention policy; contains no user identifier |
 | Server logs of refused or failed scans | 30 days (Google Cloud Logging) |
@@ -494,6 +547,10 @@ can ask us for details at support@calcalou.com.
 | Under-age refusal marker (account ID, date) | Until the automatic deletion completes |
 | Invite records | Kept without your account ID after you delete your account |
 | Free-scan record | Until you delete your account |
+| Free text-estimate record (`text_estimates`) | Expires 24 hours after your last estimate or attempt, removed usually within a further 24 hours; deleted with your account |
+| Food search results cache on our server (no account ID) | Expires after 30 days, removed usually within a further 24 hours |
+| Recent food searches on your device (up to 100) | Until replaced by newer searches or you remove the app; not shown after 7 days |
+| Food search counters (hashed account ID) | Expire after 1 minute, removed usually within a further 24 hours |
 | Server logs that carry an account ID (reward-grant failures, Premium checks) | 30 days |
 | Subscription records | Kept by RevenueCat and the stores for as long as required for billing and tax purposes |
 
@@ -511,12 +568,17 @@ ask for more data than the app needs.
 
 **In the app:** Profile → Delete Account. This deletes your entries, settings and goals, your display name, achievements,
 gamification progress and your support requests (photos included) from our database, deletes your account from Firebase
-Authentication, and clears the data held on the device. Deleting your account also deletes
-your year of birth and age check, your free-scan record and your invite code, and detaches
+Authentication, and clears the data held on the device, except the recent food searches described in 3.19. Deleting your account also deletes
+your year of birth and age check, your free-scan and free text-estimate records and your invite code, and detaches
 your invite records as described in 3.13. For security, you may be asked to sign in again
 first. The action cannot be undone. If our deletion service cannot be
 reached, the app still removes your account and the data above, but your support requests
-stay in our database until you ask us to delete them.
+stay in our database until you ask us to delete them, and a free text-estimate record stays
+until it expires (3.3).
+
+Deleting your account does not delete data held by these processors under their own
+retention: the purchase record at RevenueCat (3.9 and section 7) and analytics events
+already sent to Firebase Analytics (3.4).
 
 **By email:** write to [support@calcalou.com](mailto:support@calcalou.com?subject=Delete%20my%20Calcalou%20account)
 from the address on the account. We complete deletions within 30 days.

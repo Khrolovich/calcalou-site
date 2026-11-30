@@ -20,7 +20,7 @@ This guide describes version 1.7. Store rollout may differ by platform and count
 
 ### Is Calcalou free?
 
-Manual calorie and protein logging, barcode scanning and water tracking are free. AI scans are Premium; where offered, an account can try up to 3 free scans once. Subscription prices and eligibility are shown in the app and store.
+Manual calorie and protein logging, barcode scanning and water tracking are free. AI scans are Premium; where offered, an account can try up to 3 free scans once. From version 1.9, adults can also get up to 3 free AI estimates from a typed description in any 24 hours, where offered. Subscription prices and eligibility are shown in the app and store.
 
 ### Does a photo scan count protein?
 
@@ -28,7 +28,7 @@ In version 1.7, AI photo scans can estimate calories, protein, fat and carbs for
 
 ### Who can use Calcalou?
 
-Calcalou is for ages 13 and up, subject to local age requirements. In version 1.7, AI scans and Premium purchases require age 18 or above and an eligible region. Calcalou is a general wellness app, not a medical device.
+Calcalou is for ages 13 and up, subject to local age requirements. In version 1.9, AI estimates from a photo or a typed description and Premium purchases require age 18 or above and an eligible region. Calcalou is a general wellness app, not a medical device.
 
 ### Can I use it without signing in?
 
