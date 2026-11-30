@@ -8,6 +8,7 @@ const L = require('../../assets/landing.js');
 
 const SITE = path.join(__dirname, '..', '..');
 const html = fs.readFileSync(path.join(SITE, 'app', 'index.html'), 'utf8');
+const eventHtml = fs.readFileSync(path.join(SITE, 'app', 'challenge', 'new_year_2027', 'index.html'), 'utf8');
 const UA = {
   iphone: ['Mozilla/5.0 (iPhone; CPU iPhone OS 18_0)', 'iPhone', 5],
   ipad: ['Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7)', 'MacIntel', 5],
@@ -15,8 +16,8 @@ const UA = {
   desktop: ['Mozilla/5.0 (Macintosh)', 'MacIntel', 0],
 };
 
-function run(device, search) {
-  const code = [...html.matchAll(/<script>([\s\S]*?)<\/script>/g)].pop()[1];
+function run(device, search, page = html) {
+  const code = [...page.matchAll(/<script>([\s\S]*?)<\/script>/g)].pop()[1];
   const replaced = [];
   const [userAgent, platform, maxTouchPoints] = UA[device];
   const location = {search, pathname: '/app/', href: 'https://calcalou.com/app/' + search, replace: (u) => replaced.push(u)};
@@ -52,4 +53,11 @@ test('no or unsafe ct falls back to web-app; desktop stays on the badges', () =>
   const desk = run('desktop', '?ct=share-ach');
   assert.deepEqual(desk.replaced, []);
   assert.deepEqual(desk.badges, [L.storeLinks('share-ach').ios, L.storeLinks('share-ach').android]);
+});
+
+test('In-App Event link /app/challenge/new_year_2027 is a real page that keeps the ct', () => {
+  assert.match(eventHtml, /<meta property="og:image" content="https:\/\/calcalou.com\/assets\/img\/og.jpg">/);
+  assert.doesNotMatch(eventHtml, /not found/i);
+  assert.deepEqual(run('iphone', '?ct=iae-newyear', eventHtml).replaced, [L.storeLinks('iae-newyear').ios]);
+  assert.deepEqual(run('android', '', eventHtml).replaced, [L.storeLinks('iae-newyear').android]);
 });

@@ -202,6 +202,7 @@ CHANNELS = {"web": ("calcalou.com", "referral"), "yt": ("youtube", "social"), "t
             "invite": ("app-invite", "referral"), "doctor": ("doctor", "referral")}
 LANDING_CT = "web-site"
 CF_BEACON_TOKEN = "33026263bdf1424baea5e0156865abde"
+APP_EVENTS = {"new_year_2027": "iae-newyear"}
 STATIC_PAGES = ("links/index.html", "i/index.html", "press/index.html", "404.html")
 ANALYTICS_BLOCK = re.compile(r"<!-- analytics -->.*?<!-- /analytics -->", re.S)
 
@@ -495,6 +496,10 @@ def go_pages(env, t, gp_w):
     pages[SITE / "app" / "index.html"] = template.render(
         t=t, gp_w=gp_w, ct="web-app", links=store_links("web-app"), qr=qr_svg(f"{BASE}/app/", "app"),
         query_ct=True, og=True)
+    for event, ct in APP_EVENTS.items():
+        pages[SITE / "app" / "challenge" / event / "index.html"] = template.render(
+            t=t, gp_w=gp_w, ct=ct, links=store_links(ct), qr=qr_svg(f"{BASE}/app/challenge/{event}/", f"app-{event}"),
+            query_ct=True, og=True)
     return pages
 
 
