@@ -5,7 +5,7 @@ permalink: /privacy/
 
 # Privacy Policy for Calcalou Calorie Tracker
 
-**Last updated:** 2026-11-27
+**Last updated:** 2026-12-06
 
 **Applies to:** Calcalou Calorie Tracker for iOS and Android, version 1.1 and later
 
@@ -50,6 +50,10 @@ When you create an account we process:
 
 You need an account to use the app. When you first sign in on a device that already holds
 a log from version 1.1, that log is added to your account.
+
+We send you a few emails about your account: a welcome, help getting started and a notice
+before a free trial ends. Tips and news come only if you turn them on. Every email except
+trial notices has an unsubscribe link.
 
 ### 3.2 What you log in the app
 
@@ -513,7 +517,7 @@ you control personalisation through the consent form and, on iOS, ATT.
 | Apple / Google Play | Your payment; we receive only the subscription status | Independent controllers | Per their own policies |
 | Open Food Facts | Barcode you look up, IP address, app name and version (3.14); from 1.9, food search text, language and app name and version, sent by our server (3.19) | Independent controller | France |
 | U.S. Department of Agriculture (FoodData Central) | Food search text, sent by our server (3.19) | Independent controller | United States |
-| Resend | Support-alert emails to our own inbox, with no personal content | Processor | United States |
+| Resend | Emails we send you (account and trial notices, tips if you allow them): your email address, language and the email content; support alerts to our own inbox, with no personal content | Processor | United States |
 | Apple (App Attest) and Google (Play Integrity), via Firebase App Check | Attestation data about the app and device | Independent controllers | Per their own policies |
 
 Beyond this, we disclose data only where the law requires it.
