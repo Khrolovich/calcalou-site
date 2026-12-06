@@ -154,7 +154,7 @@ test('the disclosure says clients count only in Preferred, in every locale', () 
 });
 
 test('pages are noindex until launch and every local asset they load exists', () => {
-  for (const page of ['specialists/index.html', 'specialists/trainers/index.html', 'specialists/nutritionists/index.html', 'specialists/join/index.html']) {
+  for (const page of ['specialists/index.html', 'specialists/trainers/index.html', 'specialists/nutritionists/index.html', 'specialists/join/index.html', 'specialists/privacy/index.html']) {
     const html = read(page);
     assert.match(html, /<meta name="robots" content="noindex">/, page);
     for (const m of html.matchAll(/(?:src|href)="(\/assets\/[^"]+)"/g)) assert.ok(fs.existsSync(path.join(SITE, m[1])), m[1]);
@@ -209,4 +209,8 @@ test('editing what the badge vouched for drops it; other edits keep it', () => {
 test('Nearest without a city falls back to Preferred instead of a random order', () => {
   const list = [spec('a', { clients: 0 }), spec('b', { clients: 9 })];
   assert.deepEqual(C.sortSpecialists(list, 'nearest', {}, NOW).map((s) => s.id), ['b', 'a']);
+});
+
+test('the sign-up page and the lists link the Specialists privacy notice', () => {
+  for (const page of ['specialists/index.html', 'specialists/join/index.html']) assert.match(read(page), /href="\/specialists\/privacy\/"/, page);
 });
