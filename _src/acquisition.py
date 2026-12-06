@@ -8,6 +8,7 @@ PRODUCT = json.loads((SRC / "acquisition.json").read_text(encoding="utf-8"))
 for _m in extra_locales():
     PRODUCT[_m["code"]] = {"name": _m["name"], "path": prefix(_m["code"]) + _m["slugs"]["what_is"] + "/", "home": prefix(_m["code"]),
                            **json.loads((SRC / "i18n" / "acq" / f"{_m['code']}.json").read_text(encoding="utf-8"))}
+FULL_STOP = {m["code"]: m["stop"] for m in extra_locales() if "stop" in m}
 PROTEIN = {code: json.loads((SRC / "i18n" / "protein-landing" / f"{code}.json").read_text(encoding="utf-8"))
            for code in PRODUCT}
 for _m in extra_locales():
@@ -116,7 +117,7 @@ def render(env, base, store_links):
         pages[path] = template.render(lang=code, base=base, path=path, t=t, title=t["title"],
             description=t["summary"], product=True, locales=PRODUCT, faq=t["faq"],
             ld=graph(base, path, code, t["summary"], t["faq"], True), sections=[],
-            best_for=t["best_for"], links=store_links(f"web-about-{code.lower()}"), related=protein_links(code) + english_links())
+            best_for=t["best_for"], full_stop=FULL_STOP.get(code, "."), links=store_links(f"web-about-{code.lower()}"), related=protein_links(code) + english_links())
     for code, p in PROTEIN.items():
         t = {**PRODUCT[code], **{k: p[k] for k in ("title", "summary", "features_title", "features", "faq")}}
         pages[p["path"]] = template.render(lang=code, base=base, path=p["path"], t=t, title=p["title"],

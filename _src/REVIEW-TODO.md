@@ -24,5 +24,4 @@ The site deploys only when 1.7 is live (it states 1.7 features and carries the 1
 ## 06.12 AI role «Best for» (branch feat/ai-role-best-for)
 Positioning decided by Vladimir on 06.12.2026 (Confluence Decisions 14221502). EN and all 40 other locales are done (home title, description, hero lead; product-guide summary and «Best for» line). Still open:
 - Native review of the 40 translations: written by a model from the app's ARB terms (`todayRings_*`, `home_hero*Left`, `proteinGoal_subtitleDaily`), not reviewed by native speakers.
-- hy: the template appends «.» after the «Best for» label, where Armenian uses «։».
 - Keep «side by side» and never «by default»: protein shows on Today only when «Both» is picked at setup, until the default changes in the next feature release.

@@ -41,7 +41,7 @@
       <p class="eyebrow">Calcalou · {{ t.updated }}</p>
       <h1>{{ title }}</h1>
       <p class="lead">{{ description }}</p>
-{% if best_for is defined and best_for %}      <p><strong>{{ best_for[0] }}.</strong> {{ best_for[1] }}</p>
+{% if best_for is defined and best_for %}      <p><strong>{{ best_for[0] }}{{ full_stop }}</strong> {{ best_for[1] }}</p>
 {% endif %}      <p class="notice">{{ t.version }}</p>
 {% if product %}
       <h2>{{ t.features_title }}</h2>

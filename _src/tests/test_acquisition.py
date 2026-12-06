@@ -41,6 +41,13 @@ class Acquisition(unittest.TestCase):
                     self.assertIn(feature, visible)
                 self.assertIn(t['version'], visible)
 
+    def test_best_for_label_ends_with_locale_full_stop(self):
+        for code, t in acquisition.PRODUCT.items():
+            with self.subTest(locale=code):
+                html = (SITE / t['path'].strip('/') / 'index.html').read_text()
+                stop = '։' if code == 'hy' else '.'
+                self.assertEqual(re.search(r'<p><strong>(.*?)</strong>', unescape(html)).group(1), t['best_for'][0] + stop)
+
     def test_comparisons_have_disclosure_and_sources(self):
         sitemap = (SITE / 'sitemap.xml').read_text()
         for path in acquisition.ENGLISH_PATHS:
