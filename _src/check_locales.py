@@ -18,7 +18,9 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from build import APP_EVENTS, BASE, SITE, page_sets, set_locales  # noqa: E402
 from acquisition import ENGLISH_PATHS
 
-SINGLE_LANGUAGE = {"/press/", "/privacy/", "/support/", "/delete-account/", "/links/", "/get/", "/i/", "/app/", "/404.html"}
+SINGLE_LANGUAGE = {"/press/", "/privacy/", "/support/", "/delete-account/", "/links/", "/get/", "/i/", "/app/", "/404.html",
+                   "/specialists/", "/specialists/trainers/", "/specialists/nutritionists/", "/specialists/join/",
+                   "/specialists/privacy/"}
 SINGLE_LANGUAGE.update(ENGLISH_PATHS)
 SINGLE_LANGUAGE.update(f"/app/challenge/{e}/" for e in APP_EVENTS)
 GO_LINKS = {f"/go/{channel}/" for channel in json.loads((Path(__file__).resolve().parent / "go.json").read_text())}
