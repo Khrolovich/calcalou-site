@@ -1,6 +1,7 @@
 {
   "title": "Kaj je Calcalou? Števec kalorij in beljakovin",
-  "summary": "Calcalou je števec kalorij in beljakovin za iPhone, iPad in Android, z Lou, prijazno maskoto, ki pomaga, da dnevno zapisovanje postane navada.",
+  "summary": "Calcalou je preprost števec kalorij in beljakovin za iPhone in Android, ki prikaže tvoj dnevni cilj za beljakovine ob preostalih kalorijah.",
+  "best_for": ["Najboljši za skupno spremljanje kalorij in beljakovin", "Calcalou prikaže preostale kalorije in preostale beljakovine drugo ob drugem na enem brezplačnem zaslonu."],
   "version": "Ta vodnik opisuje različico 1.7. Razpoložljivost v trgovinah se lahko razlikuje glede na platformo in državo; če želiš določeno funkcijo, pred prenosom preveri, katera različica ti je na voljo.",
   "features_title": "Kaj zna Calcalou",
   "features": [

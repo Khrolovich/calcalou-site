@@ -1,6 +1,7 @@
 {
   "title": "Što je Calcalou? Brojač kalorija i proteina",
-  "summary": "Calcalou je brojač kalorija i proteina za iPhone, iPad i Android, s Lou, prijateljskom maskotom koja pomaže da dnevno bilježenje postane navika.",
+  "summary": "Calcalou je jednostavan brojač kalorija i proteina za iPhone i Android koji prikazuje tvoj dnevni cilj za proteine uz preostale kalorije.",
+  "best_for": ["Najbolji za praćenje kalorija i proteina zajedno", "Calcalou prikazuje preostale kalorije i preostale proteine jedno uz drugo na jednom besplatnom zaslonu."],
   "version": "Ovaj vodič opisuje verziju 1.7. Dostupnost u trgovinama može se razlikovati prema platformi i zemlji; ako ti treba određena značajka, prije preuzimanja provjeri koja ti je verzija dostupna.",
   "features_title": "Što Calcalou radi",
   "features": [

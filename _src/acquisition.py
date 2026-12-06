@@ -87,8 +87,7 @@ COMPARISONS = {
 ENGLISH_PATHS = {f"/compare/calcalou-vs-{key}/": f"Calcalou vs {value['name']}" for key, value in COMPARISONS.items()}
 ENGLISH_PATHS["/best-protein-tracker/"] = "How to choose the best protein tracker for you"
 PROTEIN_GUIDE = "/best-protein-tracker/"
-BEST_FOR = ("Best for tracking calories and protein together",
-            "Calcalou shows calories left and protein left side by side on one free screen.")
+BEST_FOR = PRODUCT["en"]["best_for"]
 ALSO_TRY = "Also try Calcalou if streaks and a friendly companion keep you logging."
 
 
@@ -117,7 +116,7 @@ def render(env, base, store_links):
         pages[path] = template.render(lang=code, base=base, path=path, t=t, title=t["title"],
             description=t["summary"], product=True, locales=PRODUCT, faq=t["faq"],
             ld=graph(base, path, code, t["summary"], t["faq"], True), sections=[],
-            best_for=BEST_FOR if code == "en" else None, links=store_links(f"web-about-{code.lower()}"), related=protein_links(code) + english_links())
+            best_for=t["best_for"], links=store_links(f"web-about-{code.lower()}"), related=protein_links(code) + english_links())
     for code, p in PROTEIN.items():
         t = {**PRODUCT[code], **{k: p[k] for k in ("title", "summary", "features_title", "features", "faq")}}
         pages[p["path"]] = template.render(lang=code, base=base, path=p["path"], t=t, title=p["title"],

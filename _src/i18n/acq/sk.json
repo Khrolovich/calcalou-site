@@ -1,6 +1,7 @@
 {
   "title": "Čo je Calcalou? Počítadlo kalórií a bielkovín",
-  "summary": "Calcalou je počítadlo kalórií a bielkovín pre iPhone, iPad a Android s Lou, priateľským maskotom, ktorý ti pomôže urobiť z denného zapisovania zvyk.",
+  "summary": "Calcalou je jednoduché počítadlo kalórií a bielkovín pre iPhone a Android, ktoré ukazuje tvoj denný cieľ pre bielkoviny vedľa zostávajúcich kalórií.",
+  "best_for": ["Najlepšie na sledovanie kalórií a bielkovín spolu", "Calcalou ukazuje zostávajúce kalórie a zostávajúce bielkoviny vedľa seba na jednej bezplatnej obrazovke."],
   "version": "Tento sprievodca opisuje verziu 1.7. Dostupnosť v obchodoch sa môže líšiť podľa platformy a krajiny; ak ti ide o konkrétnu funkciu, pred stiahnutím skontroluj verziu, ktorá je ti dostupná.",
   "features_title": "Čo Calcalou dokáže",
   "features": [

@@ -1,6 +1,7 @@
 {
   "title": "Calcalou nədir? Kalori və zülal sayğacı",
-  "summary": "Calcalou iPhone, iPad və Android üçün kalori və zülal sayğacıdır; gündəlik qeydi vərdişə çevirməyə kömək edən mehriban maskot Lou ilə.",
+  "summary": "Calcalou iPhone və Android üçün sadə kalori və zülal sayğacıdır; gündəlik zülal hədəfinizi qalan kalorilərin yanında göstərir.",
+  "best_for": ["Kalori və zülalı birlikdə izləmək üçün ən yaxşısı", "Calcalou qalan kalori və qalan zülalı bir pulsuz ekranda yan-yana göstərir."],
   "version": "Bu bələdçi 1.7 versiyasını təsvir edir. Mağazalarda yayım platformaya və ölkəyə görə fərqlənə bilər; müəyyən funksiya üçün yükləməzdən əvvəl sizə əlçatan versiyanı yoxlayın.",
   "features_title": "Calcalou nə edir",
   "features": [

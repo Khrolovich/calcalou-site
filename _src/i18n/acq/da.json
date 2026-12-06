@@ -1,6 +1,7 @@
 {
   "title": "Hvad er Calcalou? Kalorie- og proteintæller",
-  "summary": "Calcalou er en kalorie- og proteintæller til iPhone, iPad og Android med Lou, en venlig maskot, der hjælper med at gøre daglig logning til en vane.",
+  "summary": "Calcalou er en enkel kalorie- og proteintæller til iPhone og Android, der viser dit daglige proteinmål ved siden af dine resterende kalorier.",
+  "best_for": ["Bedst til at følge kalorier og protein sammen", "Calcalou viser kalorier tilbage og protein tilbage side om side på én gratis skærm."],
   "version": "Denne guide beskriver version 1.7. Udrulningen i butikkerne kan variere efter platform og land; tjek, hvilken version du har adgang til, før du downloader for en bestemt funktions skyld.",
   "features_title": "Det kan Calcalou",
   "features": [

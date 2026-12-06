@@ -1,6 +1,7 @@
 {
   "title": "Mis on Calcalou? Kalorite ja valgu lugeja",
-  "summary": "Calcalou on kalorite ja valgu lugeja iPhone'ile, iPadile ja Androidile, kus on Lou, sõbralik maskott, kes aitab igapäevasest logimisest harjumuse teha.",
+  "summary": "Calcalou on lihtne kalorite ja valgu lugeja iPhone'ile ja Androidile, mis näitab sinu päevast valgueesmärki järelejäänud kalorite kõrval.",
+  "best_for": ["Parim kalorite ja valgu koos jälgimiseks", "Calcalou näitab alles jäänud kaloreid ja valku kõrvuti ühel tasuta ekraanil."],
   "version": "See juhend kirjeldab versiooni 1.7. Poodides avaldamine võib platvormiti ja riigiti erineda; enne konkreetse funktsiooni pärast allalaadimist kontrolli, milline versioon sulle saadaval on.",
   "features_title": "Mida Calcalou teeb",
   "features": [
