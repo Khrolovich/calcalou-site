@@ -25,7 +25,7 @@ The site deploys only when 1.7 is live (it states 1.7 features and carries the 1
 Positioning decided by Vladimir on 06.12.2026 (Confluence Decisions 14221502). Only EN was changed; translate these strings with a native or glossary review, not by machine, then rebuild:
 - `i18n/home2/<code>.json` `meta.title`: "Calcalou: Track Calories and Protein Together"
 - `i18n/home2/<code>.json` `meta.description`: "Calcalou is a simple calorie and protein tracker for iPhone and Android that shows your daily protein goal beside your remaining calories."
-- `i18n/home2/<code>.json` `hero.lead`, first sentence: "Calcalou shows calories left and protein left side by side on one free screen." (the rest of the lead is unchanged)
+- `i18n/home2/<code>.json` `hero.lead`, first sentence: the definition above (the rest of the lead is unchanged)
 - `acquisition.json` (9 locales) and `i18n/acq/<code>.json` `summary`: the definition above.
 - «Best for» line on /what-is-calcalou/ (EN only, `BEST_FOR` in `acquisition.py`): "Best for tracking calories and protein together. Calcalou shows calories left and protein left side by side on one free screen." Localized pages need a translated `BEST_FOR` before they show it.
 - Keep «side by side» and never «by default»: protein shows on Today only when «Both» is picked at setup, until the default changes in the next feature release.
