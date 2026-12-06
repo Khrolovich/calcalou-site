@@ -1,6 +1,7 @@
 {
   "title": "Hvað er Calcalou? Hitaeininga- og próteinteljari",
-  "summary": "Calcalou er hitaeininga- og próteinteljari fyrir iPhone, iPad og Android, með Lou, vinalegu lukkudýri sem hjálpar til við að gera daglega skráningu að vana.",
+  "summary": "Calcalou er einfaldur hitaeininga- og próteinteljari fyrir iPhone og Android sem sýnir daglegt próteinmarkmið þitt við hliðina á hitaeiningunum sem eftir eru.",
+  "best_for": ["Best til að fylgjast með hitaeiningum og próteini saman", "Calcalou sýnir hitaeiningar eftir og prótein eftir hlið við hlið á einum ókeypis skjá."],
   "version": "Þessi leiðarvísir lýsir útgáfu 1.7. Útgáfa í verslunum getur verið mismunandi eftir stýrikerfi og landi; athugaðu hvaða útgáfa stendur þér til boða áður en þú sækir appið vegna tiltekins eiginleika.",
   "features_title": "Hvað Calcalou gerir",
   "features": [

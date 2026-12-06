@@ -1,6 +1,7 @@
 {
   "title": "Que é Calcalou? Contador de calorías e proteínas",
-  "summary": "Calcalou é un contador de calorías e proteínas para iPhone, iPad e Android, con Lou, unha mascota simpática que axuda a converter o rexistro diario nun hábito.",
+  "summary": "Calcalou é un contador de calorías e proteínas sinxelo para iPhone e Android que mostra o teu obxectivo diario de proteínas ao lado das calorías restantes.",
+  "best_for": ["O mellor para controlar calorías e proteínas á vez", "Calcalou mostra as calorías restantes e as proteínas restantes lado a lado nunha soa pantalla de balde."],
   "version": "Esta guía describe a versión 1.7. A dispoñibilidade nas tendas pode variar segundo a plataforma e o país; comproba a versión dispoñible para ti antes de descargala por unha función concreta.",
   "features_title": "Que fai Calcalou",
   "features": [

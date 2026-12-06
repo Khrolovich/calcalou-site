@@ -20,3 +20,8 @@ The site deploys only when 1.7 is live (it states 1.7 features and carries the 1
 ## 1.8 backlog (site)
 - og: og.jpg (en) uses the older bubble card, the 9 other locales use the Today/goal-reached card: unify (also add an icon + name lockup, widen the headline column). Backlog only; see design/store-1.7/v4/NOTES-1.8.md.
 - Localized official store badges (9 Apple SVGs, 1 Google Play uk): `_src/BADGES-NEEDED.md`.
+
+## 06.12 AI role «Best for» (branch feat/ai-role-best-for)
+Positioning decided by Vladimir on 06.12.2026 (Confluence Decisions 14221502). EN and all 40 other locales are done (home title, description, hero lead; product-guide summary and «Best for» line). Still open:
+- Native review of the 40 translations: written by a model from the app's ARB terms (`todayRings_*`, `home_hero*Left`, `proteinGoal_subtitleDaily`), not reviewed by native speakers.
+- Keep «side by side» and never «by default»: protein shows on Today only when «Both» is picked at setup, until the default changes in the next feature release.

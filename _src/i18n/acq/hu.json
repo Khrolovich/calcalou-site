@@ -1,6 +1,7 @@
 {
   "title": "Mi az a Calcalou? Kalória- és fehérjeszámláló",
-  "summary": "A Calcalou kalória- és fehérjeszámláló iPhone-ra, iPadre és Androidra, Lou-val, a barátságos kabalafigurával, aki segít, hogy a napi rögzítés szokássá váljon.",
+  "summary": "A Calcalou egyszerű kalória- és fehérjeszámláló iPhone-ra és Androidra, amely a napi fehérjecélodat a megmaradt kalóriáid mellett mutatja.",
+  "best_for": ["A legjobb a kalória és a fehérje együttes követésére", "A Calcalou egy ingyenes képernyőn, egymás mellett mutatja a megmaradt kalóriát és a megmaradt fehérjét."],
   "version": "Ez az útmutató az 1.7-es verziót írja le. Az áruházi megjelenés platformonként és országonként eltérhet; ha egy adott funkció miatt töltenéd le, előbb ellenőrizd, melyik verzió érhető el számodra.",
   "features_title": "Mire képes a Calcalou",
   "features": [

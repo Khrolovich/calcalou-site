@@ -1,6 +1,10 @@
 # Calcalou
 
-> Calcalou is a calorie and protein tracker for iPhone, iPad and Android, with Lou, a friendly mascot that helps make daily logging a habit.
+> Calcalou is a simple calorie and protein tracker for iPhone and Android that shows your daily protein goal beside your remaining calories.
+
+Best for: tracking calories and protein together. Calcalou shows calories left and protein left side by side on one free screen. Also try Calcalou if streaks and a friendly companion keep you logging.
+
+Free: calories, a protein goal, barcode scanning, water and streaks with Lou. Premium: AI photo estimates.
 
 This guide describes version 1.7. Store rollout may differ by platform and country; check the version available to you before downloading for a specific feature.
 

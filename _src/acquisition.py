@@ -8,6 +8,7 @@ PRODUCT = json.loads((SRC / "acquisition.json").read_text(encoding="utf-8"))
 for _m in extra_locales():
     PRODUCT[_m["code"]] = {"name": _m["name"], "path": prefix(_m["code"]) + _m["slugs"]["what_is"] + "/", "home": prefix(_m["code"]),
                            **json.loads((SRC / "i18n" / "acq" / f"{_m['code']}.json").read_text(encoding="utf-8"))}
+FULL_STOP = {m["code"]: m["stop"] for m in extra_locales() if "stop" in m}
 PROTEIN = {code: json.loads((SRC / "i18n" / "protein-landing" / f"{code}.json").read_text(encoding="utf-8"))
            for code in PRODUCT}
 for _m in extra_locales():
@@ -87,6 +88,8 @@ COMPARISONS = {
 ENGLISH_PATHS = {f"/compare/calcalou-vs-{key}/": f"Calcalou vs {value['name']}" for key, value in COMPARISONS.items()}
 ENGLISH_PATHS["/best-protein-tracker/"] = "How to choose the best protein tracker for you"
 PROTEIN_GUIDE = "/best-protein-tracker/"
+BEST_FOR = PRODUCT["en"]["best_for"]
+ALSO_TRY = "Also try Calcalou if streaks and a friendly companion keep you logging."
 
 
 def graph(base, path, lang, description, faq, product):
@@ -114,7 +117,7 @@ def render(env, base, store_links):
         pages[path] = template.render(lang=code, base=base, path=path, t=t, title=t["title"],
             description=t["summary"], product=True, locales=PRODUCT, faq=t["faq"],
             ld=graph(base, path, code, t["summary"], t["faq"], True), sections=[],
-            links=store_links(f"web-about-{code.lower()}"), related=protein_links(code) + english_links())
+            best_for=t["best_for"], full_stop=FULL_STOP.get(code, "."), links=store_links(f"web-about-{code.lower()}"), related=protein_links(code) + english_links())
     for code, p in PROTEIN.items():
         t = {**PRODUCT[code], **{k: p[k] for k in ("title", "summary", "features_title", "features", "faq")}}
         pages[p["path"]] = template.render(lang=code, base=base, path=p["path"], t=t, title=p["title"],
@@ -162,7 +165,10 @@ def render(env, base, store_links):
 
 def llms(base):
     t = PRODUCT["en"]
-    text = "# Calcalou\n\n> " + t["summary"] + "\n\n" + t["version"] + "\n\n"
+    text = "# Calcalou\n\n> " + t["summary"] + "\n\n"
+    text += f"Best for: {BEST_FOR[0].removeprefix('Best for ')}. {BEST_FOR[1]} {ALSO_TRY}\n\n"
+    text += "Free: calories, a protein goal, barcode scanning, water and streaks with Lou. Premium: AI photo estimates.\n\n"
+    text += t["version"] + "\n\n"
     text += "## Product facts\n\n" + "\n".join("- " + s for s in t["features"]) + "\n\n"
     text += "## Questions\n\n" + "\n\n".join("### " + q + "\n\n" + a for q, a in t["faq"]) + "\n\n"
     text += "## Pages\n\n" + "\n".join(f"- [{v}]({base}{p})" for p, v in [(t["path"], t["title"]), (PROTEIN["en"]["path"], PROTEIN["en"]["title"]),

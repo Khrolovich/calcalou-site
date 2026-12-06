@@ -1,6 +1,7 @@
 {
   "title": "Zer da Calcalou? Kaloria eta proteina kontagailua",
-  "summary": "Calcalou iPhone, iPad eta Android-erako kaloria eta proteina kontagailua da, Lou-rekin, eguneroko erregistroa ohitura bihurtzen laguntzen duen maskota atsegina.",
+  "summary": "Calcalou iPhone eta Android-erako kaloria eta proteina kontagailu erraza da, eta zure eguneko proteina-helburua falta zaizkizun kalorien ondoan erakusten du.",
+  "best_for": ["Kaloriak eta proteinak batera jarraitzeko onena", "Calcalou-k falta diren kaloriak eta falta den proteina elkarren ondoan erakusten ditu doako pantaila bakarrean."],
   "version": "Gida honek 1.7 bertsioa deskribatzen du. Dendetako zabalkundea plataformaren eta herrialdearen arabera alda daiteke; funtzio jakin bat nahi baduzu, egiaztatu zuretzat eskuragarri dagoen bertsioa deskargatu aurretik.",
   "features_title": "Zer egiten duen Calcalou-k",
   "features": [

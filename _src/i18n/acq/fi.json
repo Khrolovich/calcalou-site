@@ -1,6 +1,7 @@
 {
   "title": "Mikä on Calcalou? Kalori- ja proteiinilaskuri",
-  "summary": "Calcalou on kalori- ja proteiinilaskuri iPhonelle, iPadille ja Androidille. Mukana on Lou, ystävällinen maskotti, joka tekee päivittäisestä kirjaamisesta tavan.",
+  "summary": "Calcalou on helppo kalori- ja proteiinilaskuri iPhonelle ja Androidille, joka näyttää päivittäisen proteiinitavoitteesi jäljellä olevien kaloreiden vieressä.",
+  "best_for": ["Paras kaloreiden ja proteiinin seurantaan yhdessä", "Calcalou näyttää jäljellä olevat kalorit ja proteiinin rinnakkain yhdellä ilmaisella näytöllä."],
   "version": "Tämä opas kuvaa versiota 1.7. Julkaisu kaupoissa voi vaihdella alustan ja maan mukaan; tarkista sinulle saatavilla oleva versio ennen kuin lataat sovelluksen tietyn ominaisuuden vuoksi.",
   "features_title": "Mitä Calcalou tekee",
   "features": [

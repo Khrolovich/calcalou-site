@@ -1,6 +1,7 @@
 {
   "title": "Kas yra Calcalou? Kalorijų ir baltymų skaičiuoklė",
-  "summary": "Calcalou – tai kalorijų ir baltymų skaičiuoklė, skirta iPhone, iPad ir Android, su Lou – draugišku talismanu, padedančiu kasdienį įrašymą paversti įpročiu.",
+  "summary": "Calcalou – paprasta kalorijų ir baltymų skaičiuoklė, skirta iPhone ir Android, rodanti jūsų dienos baltymų tikslą šalia likusių kalorijų.",
+  "best_for": ["Geriausia kalorijoms ir baltymams sekti kartu", "Calcalou rodo likusias kalorijas ir likusius baltymus greta viename nemokamame ekrane."],
   "version": "Šis vadovas aprašo 1.7 versiją. Išleidimas parduotuvėse gali skirtis pagal platformą ir šalį; jei jums reikia konkrečios funkcijos, prieš atsisiųsdami patikrinkite jums prieinamą versiją.",
   "features_title": "Ką daro Calcalou",
   "features": [
