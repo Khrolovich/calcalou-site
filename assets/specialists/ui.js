@@ -1,20 +1,32 @@
 const C = window.CalcalouSpecialists;
 const S = window.CalcalouSpecialistsStrings;
 
-export function createI18n(onChange, audience = null) {
-  let locale = S.pickLocale(location.search, navigator.languages || [navigator.language]);
+/** Market pages other than Poland are English only; a key_<market>_<audience> or key_<market> string wins there. */
+export function createI18n(onChange, audience = null, market = 'pl') {
+  const fixed = market !== 'pl' ? C.MARKETS[market].language : null;
+  let locale = fixed && S.STRINGS[fixed] ? fixed : S.pickLocale(location.search, navigator.languages || [navigator.language]);
+  const has = (key) => S.STRINGS[locale][key] != null || S.STRINGS.en[key] != null;
+  const variant = (key) => {
+    const names = [];
+    if (fixed && audience) names.push(key + '_' + market + '_' + audience);
+    if (fixed) names.push(key + '_' + market);
+    if (audience) names.push(key + '_' + audience);
+    return names.find(has) || key;
+  };
   const t = (key, ...args) => {
-    const v = S.STRINGS[locale][key] ?? S.STRINGS.en[key] ?? key;
+    const k = variant(key);
+    const v = S.STRINGS[locale][k] ?? S.STRINGS.en[k] ?? key;
     return typeof v === 'function' ? v(...args) : v;
   };
-  const pageKey = (key) => (audience && S.STRINGS.en[key + '_' + audience] ? key + '_' + audience : key);
   const apply = () => {
     document.documentElement.lang = locale;
-    document.title = t(pageKey(document.body.dataset.titleKey || 'brand')) + ' · ' + t(pageKey('brand'));
-    document.querySelectorAll('[data-t]').forEach((el) => { el.textContent = t(pageKey(el.dataset.t)); });
+    // A page without a title key keeps its own static <title> (city pages).
+    if (document.body.dataset.titleKey) document.title = t(document.body.dataset.titleKey) + ' · ' + t('brand');
+    document.querySelectorAll('[data-t]').forEach((el) => { el.textContent = t(el.dataset.t); });
     document.querySelectorAll('[data-t-placeholder]').forEach((el) => { el.placeholder = t(el.dataset.tPlaceholder); });
     document.querySelectorAll('[data-lang]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.lang === locale)));
   };
+  document.querySelectorAll('.langs').forEach((g) => { g.hidden = !!fixed; });
   document.querySelectorAll('[data-lang]').forEach((b) => b.addEventListener('click', () => {
     locale = b.dataset.lang;
     const url = new URL(location.href);
@@ -27,10 +39,26 @@ export function createI18n(onChange, audience = null) {
   return { t, get locale() { return locale; } };
 }
 
-export async function loadCities() {
-  const res = await fetch('/assets/specialists/cities-pl.json');
+export async function loadCities(market = 'pl') {
+  const res = await fetch(C.MARKETS[market].citiesUrl);
   if (!res.ok) throw new Error('cities ' + res.status);
   return (await res.json()).cities;
+}
+
+/** Gyms from open data for the market's seed cities, as one GeoJSON collection. */
+export async function loadGyms(market) {
+  const files = await Promise.all(C.MARKETS[market].gyms.map(async (slug) => {
+    const res = await fetch('/assets/trainers/gyms-' + slug + '.json');
+    if (!res.ok) throw new Error('gyms ' + res.status);
+    return res.json();
+  }));
+  return {
+    type: 'FeatureCollection',
+    features: files.flatMap((f) => f.gyms).map((g) => ({
+      type: 'Feature', geometry: { type: 'Point', coordinates: [g.lng, g.lat] },
+      properties: { name: g.name, address: g.address || '', website: g.website || '' }
+    }))
+  };
 }
 
 export function cityCombo(input, listbox, cities, onPick) {

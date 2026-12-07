@@ -156,6 +156,46 @@
     }
   };
 
+  /** English-only strings of the United States front door (US pages never offer another language).
+   *  A key_us or key_us_<audience> variant wins over the plain key on US pages. */
+  var EN_ONLY = {
+    listTitle_us_trainer: 'Find a personal trainer near you',
+    listLead_us_trainer: 'Personal trainers on a map and in a list. Free to search, free for trainers.',
+    beta: 'Beta: we are adding trainers city by city.',
+    emptyCity: function (city) { return 'No trainers in ' + city + ' yet.'; },
+    emptyCityCta: 'Are you a trainer here? Claim your free page and be the first.',
+    priceFrom_us: function (v) { return 'from $' + v; },
+    km_us: function (km) { var n = km / 1.609344; return (n < 10 ? n.toFixed(1) : String(Math.round(n))) + ' mi'; },
+    f_price_us: 'Price from, $ per session (optional)',
+    joinCta_us_trainer: 'Are you a personal trainer? Get your free page',
+    joinTitle_us: 'Get found by people looking for a trainer',
+    joinLead_us: 'A free page on the Calcalou trainer map, easy for search engines and AI assistants to read.',
+    perk1_us: 'A free page on the map and in the list for your city.',
+    perk2_us: 'Built to be read by Google and AI assistants: structured data, fast, no login wall.',
+    perk3_us: 'A "Find me on Calcalou" badge for your website and bio.',
+    rule1_us: 'After a quick check, your page goes live. No fees and no client quotas.',
+    rule2_us: 'Reviews come only from signed-in Calcalou users, one per person.',
+    rule3_us: 'Your own name, photos and qualifications only. No fake reviews.',
+    rule4_us: 'The Preferred order also counts how many of your clients actively use Calcalou. Other sorts ignore it, and nobody pays for position.',
+    status_listed_us: 'Your page is live.', status_new_us: 'Your page is live with a "New" label.',
+    samplesTitle: 'What a trainer page looks like',
+    samplesNote: 'Sample profiles, not real people. Contact is off.',
+    sampleBadge: 'Sample',
+    gymsSource: 'Gyms: Foursquare Open Source Places',
+    gymWebsite: 'Website',
+    gymFix: 'Is this your gym? Ask us to update or remove it',
+    ctaTitle: 'Working on your nutrition too?',
+    ctaText: 'Work out your daily calories and protein, then track both in the free app.',
+    ctaTdee: 'Calorie calculator', ctaProtein: 'Protein calculator', ctaApp: 'Get Calcalou',
+    tagline: 'Calcalou: best for tracking calories and protein together.',
+    badgeTitle: 'Find me on Calcalou: badge for your site',
+    badgeLead: 'Add the badge to your website or link-in-bio page. It links people to your Calcalou page.',
+    badgeCopy: 'Copy code', badgeCopied: 'Copied.',
+    badgeNoId: 'Sign in on the join page to get the code with a link to your own page. Until then the badge links to the trainer map.',
+    getBadge: 'Get your "Find me on Calcalou" badge'
+  };
+  Object.keys(EN_ONLY).forEach(function (k) { STRINGS.en[k] = EN_ONLY[k]; });
+
   function pickLocale(search, navLangs) {
     var forced = new URLSearchParams(search || '').get('lang');
     if (forced && STRINGS[forced]) return forced;
@@ -167,5 +207,5 @@
     return 'en';
   }
 
-  return { STRINGS: STRINGS, pickLocale: pickLocale };
+  return { STRINGS: STRINGS, EN_ONLY: EN_ONLY, pickLocale: pickLocale };
 });

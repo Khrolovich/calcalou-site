@@ -21,6 +21,28 @@
   var LIMITS = { name: [2, 80], bio: [40, 600], workplace: [1, 120], qualification: [5, 200], contact: [3, 200] };
   var EMAIL = /^[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}$/;
   var PRIVATE_FIELDS = ['qualification', 'termsVersion'];
+  var KM_PER_MILE = 1.609344;
+  /** Each market is one country's front door over the same profiles: its own cities, language, money and map. */
+  var MARKETS = {
+    pl: { language: 'pl', citiesUrl: '/assets/specialists/cities-pl.json', center: [19.4, 52.1], zoom: 5.4, gyms: [] },
+    us: { language: 'en', citiesUrl: '/assets/specialists/cities-us.json', center: [-97.5, 38.5], zoom: 3.6,
+      gyms: ['austin-tx', 'denver-co'] }
+  };
+
+  function marketOf(name) {
+    return Object.prototype.hasOwnProperty.call(MARKETS, name) ? name : 'pl';
+  }
+
+  /** In the market's cities, or online in the market's language. */
+  function inMarket(s, cityIds, language) {
+    if (s.mode !== 'online' && cityIds && cityIds.has(String(s.cityId))) return true;
+    return offersOnline(s) && (s.languages || []).indexOf(language) !== -1;
+  }
+
+  /** Has a pin inside the market (an in-person profile elsewhere that also works online stays in the list only). */
+  function locatedIn(s, cityIds) {
+    return hasPlace(s) && (!cityIds || cityIds.has(String(s.cityId)));
+  }
 
   function isStr(v, min, max) {
     return typeof v === 'string' && v.trim().length >= min && v.length <= max;
@@ -145,6 +167,7 @@
     f = f || {};
     return list.filter(function (s) {
       if (PUBLIC_STATUSES.indexOf(s.status) === -1) return false;
+      if (f.market && !inMarket(s, f.market.cityIds, f.market.language)) return false;
       if (f.category && s.category !== f.category) return false;
       if (f.specialty && (s.specialties || []).indexOf(f.specialty) === -1) return false;
       if (f.language && (s.languages || []).indexOf(f.language) === -1) return false;
@@ -233,6 +256,7 @@
   }
 
   return {
+    MARKETS: MARKETS, marketOf: marketOf, inMarket: inMarket, locatedIn: locatedIn, KM_PER_MILE: KM_PER_MILE,
     profileFromForm: profileFromForm, clientsToList: clientsToList, LISTED_MIN: LISTED_MIN, EMAIL: EMAIL,
     splitProfile: splitProfile, dropsBadge: dropsBadge,
     CATEGORIES: CATEGORIES, MODES: MODES, SPECIALTIES: SPECIALTIES, CONTACT_TYPES: CONTACT_TYPES, LANGUAGES: LANGUAGES,

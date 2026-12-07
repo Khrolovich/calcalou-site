@@ -12,7 +12,8 @@ import acquisition
 import build
 
 LD = re.compile(r'<script type="application/ld\+json">(.*?)</script>', re.S)
-KNOWN_TYPES = {"Organization", "MobileApplication", "WebApplication", "FAQPage", "VideoObject", "BreadcrumbList"}
+KNOWN_TYPES = {"Organization", "MobileApplication", "WebApplication", "FAQPage", "VideoObject", "BreadcrumbList",
+               "CollectionPage", "WebPage"}
 
 
 def visible_text(html):

@@ -8,6 +8,11 @@ const F = (name) => form.elements.namedItem(name);
 const ERROR_FIELDS = ['name', 'category', 'mode', 'city', 'workplace', 'languages', 'specialties', 'bio', 'contact', 'priceFrom', 'qualification', 'terms'];
 const params = new URLSearchParams(location.search);
 const AUDIENCE = C.CATEGORIES.includes(params.get('as')) ? params.get('as') : null;
+const MARKET = C.marketOf(params.get('market'));
+// Outside Poland there are no app codes and no client quota: the page is free and stays listed.
+const QUOTA = MARKET === 'pl';
+const LIST_PAGE = MARKET === 'us' ? '/trainers/' : AUDIENCE === 'trainer' ? '/specialists/trainers/'
+  : AUDIENCE === 'dietitian' ? '/specialists/nutritionists/' : '/specialists/';
 
 let user = null;
 let profile = null;
@@ -15,7 +20,7 @@ let loadFailed = false;
 let city = null;
 let combo = null;
 let lastErrors = {};
-const i18n = createI18n(() => renderAll(), AUDIENCE);
+const i18n = createI18n(() => renderAll(), AUDIENCE, MARKET);
 const t = i18n.t;
 
 function languageName(code) {
@@ -97,13 +102,15 @@ function renderDashboard() {
   $('[data-clients]').hidden = !showStats;
   if (showStats) {
     const missing = C.clientsToList(profile);
-    $('[data-clients]').textContent = t('clientsCount', profile.clients || 0) + (missing > 0 ? ' ' + t('needMore', missing) : '');
+    $('[data-clients]').textContent = t('clientsCount', profile.clients || 0) + (QUOTA && missing > 0 ? ' ' + t('needMore', missing) : '');
   }
-  $('[data-code-box]').hidden = !profile.code;
-  $('[data-code-later]').hidden = !!profile.code;
+  $('[data-code-box]').hidden = !QUOTA || !profile.code;
+  $('[data-code-later]').hidden = !QUOTA || !!profile.code;
+  $('[data-badge]').hidden = QUOTA || !showStats;
+  $('[data-badge]').href = '/trainers/badge/?id=' + encodeURIComponent(profile.id);
   $('[data-code]').textContent = profile.code || '';
   $('[data-view-profile]').hidden = profile.hidden || !C.PUBLIC_STATUSES.includes(status);
-  $('[data-view-profile]').href = '/specialists/#s-' + profile.id;
+  $('[data-view-profile]').href = LIST_PAGE + '#s-' + encodeURIComponent(profile.id);
   $('[data-toggle-hidden]').textContent = t(profile.hidden ? 'showProfile' : 'hideProfile');
 }
 
@@ -174,7 +181,7 @@ async function onSubmit(e) {
 
 function attachCities() {
   $('[data-city-error]').hidden = true;
-  loadCities()
+  loadCities(MARKET)
     .then((cities) => { combo = cityCombo($('#f-city'), $('#f-city-list'), cities, (c) => { city = c; }); })
     .catch((err) => { console.error(err); $('[data-city-error]').hidden = false; });
 }
@@ -212,6 +219,6 @@ function bind() {
   });
 }
 
-if (AUDIENCE) $('.brand').href = AUDIENCE === 'trainer' ? '/specialists/trainers/' : '/specialists/nutritionists/';
+if (AUDIENCE || MARKET !== 'pl') $('.brand').href = LIST_PAGE;
 bind();
 renderAll();

@@ -133,8 +133,10 @@ test('city search ignores case and Polish diacritics', () => {
 });
 
 test('strings: every locale has the same keys and Polish plurals are right', () => {
-  const en = Object.keys(S.STRINGS.en).sort();
-  for (const [code, strings] of Object.entries(S.STRINGS)) assert.deepEqual(Object.keys(strings).sort(), en, code);
+  const en = Object.keys(S.STRINGS.en).filter((k) => !(k in S.EN_ONLY)).sort();
+  for (const [code, strings] of Object.entries(S.STRINGS)) {
+    assert.deepEqual(Object.keys(strings).filter((k) => code !== 'en' || !(k in S.EN_ONLY)).sort(), en, code);
+  }
   const pl = S.STRINGS.pl;
   assert.deepEqual([1, 2, 5, 12, 22, 25].map(pl.results), ['1 specjalista', '2 specjaliści', '5 specjalistów', '12 specjalistów', '22 specjaliści', '25 specjalistów']);
   assert.deepEqual([1, 3, 11, 24].map(pl.reviews), ['1 opinia', '3 opinie', '11 opinii', '24 opinie']);
@@ -213,4 +215,74 @@ test('Nearest without a city falls back to Preferred instead of a random order',
 
 test('the sign-up page and the lists link the Specialists privacy notice', () => {
   for (const page of ['specialists/index.html', 'specialists/join/index.html']) assert.match(read(page), /href="\/specialists\/privacy\/"/, page);
+});
+
+// United States front door
+const AUSTIN = { lat: 30.2672, lng: -97.7431 };
+const US_CITIES = new Set(['4671654', '5419384']);
+const usMarket = { cityIds: US_CITIES, language: 'en' };
+
+test('unknown markets fall back to Poland, including prototype keys', () => {
+  assert.equal(C.marketOf('us'), 'us');
+  assert.equal(C.marketOf(undefined), 'pl');
+  assert.equal(C.marketOf('__proto__'), 'pl');
+  assert.equal(C.marketOf('constructor'), 'pl');
+});
+
+test('a market shows its own cities and online specialists in its language', () => {
+  const list = [
+    spec('austin', { ...AUSTIN, cityId: '4671654', languages: ['en'] }),
+    spec('warsaw', { cityId: '756135', languages: ['pl', 'en'] }),
+    spec('warsaw-online-en', { mode: 'both', cityId: '756135', languages: ['pl', 'en'] }),
+    spec('online-pl', { mode: 'online', languages: ['pl'] }),
+    spec('online-en', { mode: 'online', languages: ['en'] })
+  ];
+  const ids = C.filterSpecialists(list, { market: usMarket }).map((s) => s.id).sort();
+  assert.deepEqual(ids, ['austin', 'online-en', 'warsaw-online-en']);
+});
+
+test('only profiles in the market cities get a pin', () => {
+  assert.equal(C.locatedIn(spec('a', { ...AUSTIN, cityId: '4671654' }), US_CITIES), true);
+  assert.equal(C.locatedIn(spec('w', { mode: 'both', cityId: '756135' }), US_CITIES), false);
+  assert.equal(C.locatedIn(spec('o', { mode: 'online', lat: undefined, lng: undefined }), US_CITIES), false);
+});
+
+test('US strings show dollars and miles, and every US key has an English base', () => {
+  assert.equal(S.STRINGS.en.priceFrom_us(60), 'from $60');
+  assert.equal(S.STRINGS.en.km_us(16.09344), '10 mi');
+  assert.equal(S.STRINGS.en.km_us(3.2), '2.0 mi');
+  for (const key of Object.keys(S.STRINGS.en).filter((k) => /_us(_|$)/.test(k))) {
+    const base = key.replace(/_us(_trainer|_dietitian)?$/, '');
+    assert.ok(base in S.STRINGS.en, key + ' has no base key ' + base);
+  }
+});
+
+test('US data files are well formed', () => {
+  const cities = JSON.parse(read('assets/specialists/cities-us.json')).cities;
+  assert.ok(cities.length > 500);
+  assert.ok(cities.some((c) => c.id === '4671654' && c.name === 'Austin, TX'));
+  for (const slug of C.MARKETS.us.gyms) {
+    const file = JSON.parse(read(`assets/trainers/gyms-${slug}.json`));
+    assert.match(file.source, /Apache License 2\.0/);
+    assert.ok(file.gyms.length > 100);
+    for (const g of file.gyms) {
+      assert.ok(Number.isFinite(g.lat) && Number.isFinite(g.lng) && g.name);
+      assert.ok(g.website === null || g.website.startsWith('https://'));
+    }
+  }
+});
+
+test('US pages are English only, unindexed, show the tagline and keep samples apart', () => {
+  for (const page of ['trainers/index.html', 'trainers/austin-tx/index.html', 'trainers/denver-co/index.html', 'trainers/badge/index.html']) {
+    const html = read(page);
+    assert.match(html, /<meta name="robots" content="noindex">/, page);
+    assert.match(html, /Calcalou: best for tracking calories and protein together\./, page);
+    assert.doesNotMatch(html, /data-lang=/, page);
+    JSON.parse(html.match(/<script type="application\/ld\+json">(.*?)<\/script>/s)[1]);
+  }
+  const city = read('trainers/austin-tx/index.html');
+  assert.match(city, /data-market="us"/);
+  assert.match(city, /data-city="4671654"/);
+  const samples = JSON.parse(read('assets/trainers/samples.json')).samples;
+  assert.ok(samples.every((s) => s.id.startsWith('sample-') && s.clients === 0));
 });

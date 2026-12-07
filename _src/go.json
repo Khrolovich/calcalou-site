@@ -13,5 +13,6 @@
   "ai-you": "ai_you",
   "ai-poe": "ai_poe",
   "ai-meta": "ai_meta",
-  "ai-deepseek": "ai_deepseek"
+  "ai-deepseek": "ai_deepseek",
+  "trainers": "web-trainers-en"
 }

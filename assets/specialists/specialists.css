@@ -75,3 +75,15 @@ legend { font-size: 14px; font-weight: 700; color: var(--muted); margin: 0 0 4px
 .visually-hidden { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 [hidden] { display: none !important; }
 @media (prefers-reduced-motion: reduce) { .btn:active { transform: none; } }
+.beta { display: inline-block; font-size: 14px; font-weight: 700; background: #FEF3C7; color: #78350F; border-radius: 999px; padding: 4px 12px; margin: 0 0 8px; }
+.badge.sample { background: #FEF3C7; color: #78350F; }
+.samples { margin: 40px 0 0; }
+.samples h2 { font-size: 22px; margin: 0 0 4px; }
+.samples > .meta { margin: 0 0 12px; }
+.samples .card h3 { font-size: 18px; margin: 0; line-height: 1.25; }
+.cta { margin: 40px 0 0; }
+.cta h2 { font-size: 22px; margin: 0 0 4px; }
+.cta p { margin: 0 0 12px; color: var(--muted); }
+footer.site { width: min(1100px, 100% - 32px); margin: 0 auto; padding: 24px 0 48px; border-top: 1px solid rgba(28,25,23,.12); }
+footer.site .tagline { font-weight: 800; margin: 0 0 6px; }
+.empty a { display: inline-block; margin-top: 8px; }
