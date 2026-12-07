@@ -2,24 +2,78 @@
   "note": "Sample profiles shown in a labelled section with contact off. Not real people.",
   "samples": [
     {
-      "id": "sample-1", "status": "listed", "category": "trainer", "mode": "both", "name": "Alex Sample",
-      "cityId": "4671654", "cityName": "Austin, TX", "lat": 30.2672, "lng": -97.7431, "workplace": "East Austin",
-      "languages": ["en", "es"], "specialties": ["weight_loss", "beginners"], "priceFrom": 60, "checked": true,
-      "bio": "NASM-certified trainer. I help beginners build a routine they can keep: three short sessions a week, simple meals, and steady progress you can see in your log.",
-      "reviewCount": 12, "reviewAvg": 4.8, "clients": 0, "joinedAt": 0
+      "id": "sample-1",
+      "status": "listed",
+      "category": "trainer",
+      "mode": "both",
+      "name": "Alex Sample",
+      "cityId": "4671654",
+      "cityName": "Austin, TX",
+      "lat": 30.2672,
+      "lng": -97.7431,
+      "workplace": "East Austin",
+      "languages": [
+        "en",
+        "es"
+      ],
+      "specialties": [
+        "weight_loss",
+        "beginners"
+      ],
+      "priceFrom": 60,
+      "checked": false,
+      "bio": "I help beginners build a routine they can keep: three short sessions a week, simple meals, and steady progress you can see in your log.",
+      "reviewCount": 0,
+      "reviewAvg": 0,
+      "clients": 0,
+      "joinedAt": 0
     },
     {
-      "id": "sample-2", "status": "new", "category": "trainer", "mode": "in_person", "name": "Sam Example",
-      "cityId": "5419384", "cityName": "Denver, CO", "lat": 39.7392, "lng": -104.9847, "workplace": "Highlands",
-      "languages": ["en"], "specialties": ["muscle_gain", "endurance"], "priceFrom": 75, "checked": false,
+      "id": "sample-2",
+      "status": "new",
+      "category": "trainer",
+      "mode": "in_person",
+      "name": "Sam Example",
+      "cityId": "5419384",
+      "cityName": "Denver, CO",
+      "lat": 39.7392,
+      "lng": -104.9847,
+      "workplace": "Highlands",
+      "languages": [
+        "en"
+      ],
+      "specialties": [
+        "muscle_gain",
+        "endurance"
+      ],
+      "priceFrom": 75,
+      "checked": false,
       "bio": "Strength coach for runners and climbers. Progressive lifting plans, protein targets that fit your training days, and check-ins every two weeks.",
-      "reviewCount": 0, "reviewAvg": 0, "clients": 0, "joinedAt": 0
+      "reviewCount": 0,
+      "reviewAvg": 0,
+      "clients": 0,
+      "joinedAt": 0
     },
     {
-      "id": "sample-3", "status": "listed", "category": "trainer", "mode": "online", "name": "Riley Demo",
-      "languages": ["en"], "specialties": ["pregnancy", "seniors"], "priceFrom": 45, "checked": true,
+      "id": "sample-3",
+      "status": "listed",
+      "category": "trainer",
+      "mode": "online",
+      "name": "Riley Demo",
+      "languages": [
+        "en"
+      ],
+      "specialties": [
+        "pregnancy",
+        "seniors"
+      ],
+      "priceFrom": 45,
+      "checked": false,
       "bio": "Online coaching for new moms and adults over 60. Gentle strength work at home, video check-ins, and realistic calorie and protein goals.",
-      "reviewCount": 5, "reviewAvg": 4.6, "clients": 0, "joinedAt": 0
+      "reviewCount": 0,
+      "reviewAvg": 0,
+      "clients": 0,
+      "joinedAt": 0
     }
   ]
 }

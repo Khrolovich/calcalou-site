@@ -7,8 +7,9 @@ const form = $('[data-form]');
 const F = (name) => form.elements.namedItem(name);
 const ERROR_FIELDS = ['name', 'category', 'mode', 'city', 'workplace', 'languages', 'specialties', 'bio', 'contact', 'priceFrom', 'qualification', 'terms'];
 const params = new URLSearchParams(location.search);
-const AUDIENCE = C.CATEGORIES.includes(params.get('as')) ? params.get('as') : null;
 const MARKET = C.marketOf(params.get('market'));
+// The US front door is for personal trainers only (nutritionists come later).
+const AUDIENCE = MARKET === 'us' ? 'trainer' : C.CATEGORIES.includes(params.get('as')) ? params.get('as') : null;
 // Outside Poland there are no app codes and no client quota: the page is free and stays listed.
 const QUOTA = MARKET === 'pl';
 const LIST_PAGE = MARKET === 'us' ? '/trainers/' : AUDIENCE === 'trainer' ? '/specialists/trainers/'
@@ -106,7 +107,7 @@ function renderDashboard() {
   }
   $('[data-code-box]').hidden = !QUOTA || !profile.code;
   $('[data-code-later]').hidden = !QUOTA || !!profile.code;
-  $('[data-badge]').hidden = QUOTA || !showStats;
+  $('[data-badge]').hidden = QUOTA || profile.hidden || !C.PUBLIC_STATUSES.includes(status);
   $('[data-badge]').href = '/trainers/badge/?id=' + encodeURIComponent(profile.id);
   $('[data-code]').textContent = profile.code || '';
   $('[data-view-profile]').hidden = profile.hidden || !C.PUBLIC_STATUSES.includes(status);
@@ -220,5 +221,6 @@ function bind() {
 }
 
 if (AUDIENCE || MARKET !== 'pl') $('.brand').href = LIST_PAGE;
+if (MARKET === 'us') form.querySelector('[name="category"][value="dietitian"]').closest('label').hidden = true;
 bind();
 renderAll();

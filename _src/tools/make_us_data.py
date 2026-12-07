@@ -3,7 +3,7 @@
   cities: GeoNames cities15000 (CC BY 4.0), United States, population 50,000+
           -> assets/specialists/cities-us.json
   gyms:   Foursquare Open Source Places (Apache 2.0), category "Gym and Studio", open places,
-          seed cities only -> assets/trainers/gyms-us.json
+          seed cities only -> assets/trainers/gyms-<city>.json
 
 Usage: python3 _src/tools/make_us_data.py [cities|gyms|all]   (gyms needs `pip install duckdb`)
 """

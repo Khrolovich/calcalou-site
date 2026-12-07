@@ -17,6 +17,9 @@ let placeName = '';
 let mapReady = null;
 let markers = [];
 let combo = null;
+let citiesLoading = null;
+// Poland shows every profile, as before; other markets filter to their own cities and language.
+const FILTERED = MARKET !== 'pl';
 const i18n = createI18n(render, AUDIENCE, MARKET);
 const t = i18n.t;
 
@@ -31,7 +34,7 @@ function languageName(code) {
 }
 
 function visible() {
-  if (!state.market) return [];
+  if (FILTERED && !state.market) return [];
   return C.sortSpecialists(C.filterSpecialists(specialists, state), state.sort, state, Date.now());
 }
 
@@ -136,8 +139,9 @@ function joinHref() {
 
 function renderEmpty(rows) {
   const box = $('[data-empty]');
-  box.hidden = rows.length > 0 || !$('[data-error]').hidden || !state.market;
-  const cityEmpty = MARKET !== 'pl' && state.place && !state.onlineOnly;
+  box.hidden = rows.length > 0 || !$('[data-error]').hidden || (FILTERED && !state.market);
+  const filtersOff = !state.onlineOnly && !state.specialty && !state.language && !state.checked;
+  const cityEmpty = FILTERED && state.place && filtersOff;
   box.replaceChildren(cityEmpty
     ? el('span', {}, el('strong', { text: t('emptyCity', placeName) }), el('br'),
       el('a', { href: joinHref(), text: t('emptyCityCta') }))
@@ -152,7 +156,7 @@ function render() {
   if (!state.place && state.sort === 'nearest') { state.sort = 'preferred'; $('#sort').value = 'preferred'; }
   const rows = visible();
   const onMap = located(rows).length;
-  $('[data-count]').textContent = !state.market ? ''
+  $('[data-count]').textContent = FILTERED && !state.market ? ''
     : state.view === 'map' ? t('mapCount', onMap, rows.length - onMap) : t('results', rows.length);
   renderEmpty(rows);
   const listView = state.view === 'list';
@@ -191,12 +195,15 @@ function presetCity() {
   combo.markPicked();
 }
 
-async function loadCityList() {
-  if (cities.length) return;
-  const list = await loadCities(MARKET);
+function loadCityList() {
+  citiesLoading ??= loadCities(MARKET).then(attachCities).catch((e) => { citiesLoading = null; throw e; });
+  return citiesLoading;
+}
+
+function attachCities(list) {
   cities = list;
-  cityIds = new Set(list.map((c) => String(c.id)));
-  state.market = { cityIds, language: M.language };
+  cityIds = FILTERED ? new Set(list.map((c) => String(c.id))) : null;
+  if (FILTERED) state.market = { cityIds, language: M.language };
   combo = cityCombo($('#city'), $('#city-list'), list, (c) => {
     state.place = c ? { lat: c.lat, lng: c.lng } : null;
     placeName = c ? c.name : '';
@@ -207,16 +214,29 @@ async function loadCityList() {
 
 async function load() {
   $('[data-error]').hidden = true;
+  // Outside Poland the list needs the city set to filter; in Poland cities only power the search box.
+  if (!FILTERED) loadCityList().then(render).catch((e) => console.error(e));
   try {
-    [specialists] = await Promise.all([loadSpecialists(), loadCityList()]);
+    [specialists] = await Promise.all([loadSpecialists(), FILTERED ? loadCityList() : null]);
   } catch (e) {
     console.error(e);
     specialists = [];
     $('[data-error]').hidden = false;
   }
+  const deepLink = location.hash.startsWith('#s-');
+  if (deepLink) state.view = 'list';
   render();
-  const target = location.hash.startsWith('#s-') && document.getElementById(decodeURIComponent(location.hash.slice(1)));
-  if (target) target.scrollIntoView({ block: 'center' });
+  if (deepLink) focusCard(location.hash.slice(1));
+}
+
+function focusCard(raw) {
+  let id;
+  try { id = decodeURIComponent(raw); } catch { return; }
+  const target = document.getElementById(id);
+  if (!target) return;
+  target.tabIndex = -1;
+  target.focus({ preventScroll: true });
+  target.scrollIntoView({ block: 'center' });
 }
 
 function bind() {
