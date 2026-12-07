@@ -201,14 +201,16 @@
     reviewsEmpty: 'No reviews yet.',
     reviewer: 'Calcalou user',
     rateTitle: 'Your rating',
-    rateNote: 'Only Calcalou app users can rate, once per trainer. Sign in with the account you use in the app.',
+    rateNote: 'Only Calcalou app users can rate (food logged on 3 days), once per trainer. Sign in with the account you use in the app.',
     rateStars: function (n) { return n === 1 ? '1 star' : n + ' stars'; },
     rateText: 'What was it like? (optional, up to 500 characters)',
     rateSave: 'Save rating', rateDelete: 'Delete my rating',
     rateSaved: 'Saved. The average updates within a minute.',
     rateDeleted: 'Your rating is deleted.',
     rateNeedStars: 'Pick 1 to 5 stars.',
-    rateError: 'Could not save. If you have never opened the Calcalou app with this account, open it once first.',
+    rateError: 'Could not save. Check your connection and try again.',
+    rateNotAppUser: 'Ratings come from people who use Calcalou: log food in the app on 3 days with this account, then rate.',
+    rateModerated: 'Your earlier rating was hidden by our moderators, so it cannot be changed.',
     rateOwn: 'This is your own page, so you cannot rate it.',
     close: 'Close'
   };

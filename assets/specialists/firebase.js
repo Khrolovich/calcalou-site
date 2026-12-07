@@ -3,8 +3,10 @@ import {
   getAuth, onAuthStateChanged, signInWithPopup, signOut, GoogleAuthProvider, OAuthProvider
 } from 'https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js';
 import {
-  getFirestore, collection, query, where, limit, orderBy, getDocs, doc, getDoc, setDoc, updateDoc, deleteDoc, writeBatch, serverTimestamp
+  getFirestore, collection, query, where, limit, orderBy, getDocs, doc, getDoc, updateDoc, writeBatch, serverTimestamp
 } from 'https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js';
+
+import { getFunctions, httpsCallable } from 'https://www.gstatic.com/firebasejs/13.4.0/firebase-functions.js';
 
 const C = window.CalcalouSpecialists;
 
@@ -89,14 +91,13 @@ export async function loadOwnReview(sid, uid) {
   return snap.exists() ? snap.data() : null;
 }
 
-/** One review per user per listing, keyed by the author's uid; the rules enforce the rest. */
-export function saveReview(sid, uid, { rating, text }, existing) {
-  const ref = doc(db, 'specialists', sid, 'reviews', uid);
-  const body = { rating, text: text || null, updatedAt: serverTimestamp() };
-  if (existing) return updateDoc(ref, body);
-  return setDoc(ref, { ...body, authorUid: uid, hidden: false, createdAt: serverTimestamp() });
+const functions = getFunctions(app, 'us-central1');
+
+/** Ratings are written by the server, which checks the account really uses the Calcalou app. */
+export function saveReview(sid, { rating, text }) {
+  return httpsCallable(functions, 'submitSpecialistReview')({ sid, rating, text: text || null });
 }
 
-export function deleteOwnReview(sid, uid) {
-  return deleteDoc(doc(db, 'specialists', sid, 'reviews', uid));
+export function deleteOwnReview(sid) {
+  return httpsCallable(functions, 'deleteSpecialistReview')({ sid });
 }

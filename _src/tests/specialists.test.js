@@ -300,7 +300,8 @@ test('US sign-ups carry market us; Polish ones carry no market field at all', ()
 
 test('the reviews dialog writes only what the rules accept', () => {
   const src = read('assets/specialists/firebase.js');
-  assert.match(src, /authorUid: uid, hidden: false, createdAt: serverTimestamp\(\)/);
+  assert.match(src, /httpsCallable\(functions, 'submitSpecialistReview'\)/);
+  assert.doesNotMatch(src, /setDoc\(/);
   assert.match(src, /where\('hidden', '==', false\)/);
   assert.ok(S.STRINGS.en.rateStars(1) === '1 star' && S.STRINGS.en.rateStars(4) === '4 stars');
 });

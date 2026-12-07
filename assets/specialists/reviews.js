@@ -7,6 +7,15 @@ let userKnown = null;
 const userReady = new Promise((resolve) => { userKnown = resolve; });
 watchUser((u) => { user = u && !u.isAnonymous ? u : null; userKnown(); });
 
+/** Maps the callable's refusals (functions/src/specialists/reviews.ts) to what the person can do about them. */
+function errorKey(err) {
+  const code = String(err?.code || '').replace(/^functions\//, '');
+  if (code === 'failed-precondition') return 'rateNotAppUser';
+  if (code === 'permission-denied' && err?.message === 'moderated') return 'rateModerated';
+  if (code === 'permission-denied' && err?.message === 'own-listing') return 'rateOwn';
+  return 'rateError';
+}
+
 function dateText(ms, locale) {
   return ms ? new Intl.DateTimeFormat(locale, { month: 'long', year: 'numeric' }).format(ms) : '';
 }
@@ -14,7 +23,7 @@ function dateText(ms, locale) {
 function reviewItem(r, t, locale) {
   return el('li', { class: 'review' },
     el('p', { class: 'meta' },
-      el('span', { class: 'stars', 'aria-label': t('rateStars', r.rating), text: '★'.repeat(r.rating) + '☆'.repeat(5 - r.rating) }),
+      el('span', { class: 'stars', role: 'img', 'aria-label': t('rateStars', r.rating), text: '★'.repeat(r.rating) + '☆'.repeat(5 - r.rating) }),
       ' · ' + t('reviewer') + (r.createdAt ? ' · ' + dateText(r.createdAt, locale) : '')),
     r.text ? el('p', { text: r.text }) : null);
 }
@@ -27,8 +36,8 @@ function starPicker(t, value, onPick) {
     const input = el('input', { type: 'radio', name: 'rating', value: String(n), class: 'visually-hidden', id: 'rate-' + n });
     if (n === value) input.checked = true;
     input.addEventListener('change', () => { paint(n); onPick(n); });
-    const label = el('label', { for: 'rate-' + n, title: t('rateStars', n), text: '★' },
-      el('span', { class: 'visually-hidden', text: t('rateStars', n) }));
+    const label = el('label', { for: 'rate-' + n, title: t('rateStars', n) },
+      el('span', { 'aria-hidden': 'true', text: '★' }), el('span', { class: 'visually-hidden', text: t('rateStars', n) }));
     labels.push(label);
     group.append(input, label);
   }
@@ -43,7 +52,11 @@ async function rateForm(s, t, status) {
     const buttons = ['google', 'apple'].map((p) => {
       const b = el('button', { type: 'button', class: p === 'google' ? 'btn' : 'btn light', text: t(p === 'google' ? 'signInGoogle' : 'signInApple') });
       b.addEventListener('click', async () => {
-        try { await signIn(p); box.replaceWith(await rateForm(s, t, status)); } catch (err) {
+        try {
+          const result = await signIn(p);
+          user = result.user;
+          box.replaceWith(await rateForm(s, t, status));
+        } catch (err) {
           if (err?.code !== 'auth/popup-closed-by-user') { console.error(err); status.textContent = t('signInError'); }
         }
       });
@@ -62,7 +75,8 @@ async function rateForm(s, t, status) {
   const text = el('textarea', { id: 'rate-text', maxlength: String(MAX_TEXT) });
   text.value = existing?.text || '';
   const save = el('button', { type: 'submit', class: 'btn', text: t('rateSave') });
-  const remove = existing ? el('button', { type: 'button', class: 'btn light', text: t('rateDelete') }) : null;
+  const remove = el('button', { type: 'button', class: 'btn light', text: t('rateDelete') });
+  remove.hidden = !existing;
   const form = el('form', {}, starPicker(t, rating, (n) => { rating = n; }),
     el('label', { for: 'rate-text', text: t('rateText') }), text,
     el('div', { class: 'row' }, save, remove));
@@ -71,21 +85,26 @@ async function rateForm(s, t, status) {
     if (rating < 1) { status.textContent = t('rateNeedStars'); return; }
     save.disabled = true;
     try {
-      await saveReview(s.id, user.uid, { rating, text: text.value.trim().slice(0, MAX_TEXT) }, existing);
+      await saveReview(s.id, { rating, text: text.value.trim().slice(0, MAX_TEXT) });
       existing = { rating };
+      remove.hidden = false;
       status.textContent = t('rateSaved');
     } catch (err) {
       console.error(err);
-      status.textContent = t('rateError');
+      status.textContent = t(errorKey(err));
     } finally { save.disabled = false; }
   });
-  remove?.addEventListener('click', async () => {
+  remove.addEventListener('click', async () => {
     remove.disabled = true;
-    try { await deleteOwnReview(s.id, user.uid); status.textContent = t('rateDeleted'); remove.remove(); existing = null; } catch (err) {
+    try {
+      await deleteOwnReview(s.id);
+      status.textContent = t('rateDeleted');
+      remove.hidden = true;
+      existing = null;
+    } catch (err) {
       console.error(err);
-      status.textContent = t('rateError');
-      remove.disabled = false;
-    }
+      status.textContent = t(errorKey(err));
+    } finally { remove.disabled = false; }
   });
   box.append(form);
   return box;
