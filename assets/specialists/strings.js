@@ -195,7 +195,22 @@
     badgeLead: 'Add the badge to your website or link-in-bio page. It links people to your Calcalou page.',
     badgeCopy: 'Copy code', badgeCopied: 'Copied.',
     badgeNoId: 'Sign in on the join page to get the code with a link to your own page. Until then the badge links to the trainer map.',
-    getBadge: 'Get your "Find me on Calcalou" badge'
+    getBadge: 'Get your "Find me on Calcalou" badge',
+    reviewsOpen: 'Reviews and rating',
+    reviewsTitle: function (name) { return 'Reviews of ' + name; },
+    reviewsEmpty: 'No reviews yet.',
+    reviewer: 'Calcalou user',
+    rateTitle: 'Your rating',
+    rateNote: 'Only Calcalou app users can rate, once per trainer. Sign in with the account you use in the app.',
+    rateStars: function (n) { return n === 1 ? '1 star' : n + ' stars'; },
+    rateText: 'What was it like? (optional, up to 500 characters)',
+    rateSave: 'Save rating', rateDelete: 'Delete my rating',
+    rateSaved: 'Saved. The average updates within a minute.',
+    rateDeleted: 'Your rating is deleted.',
+    rateNeedStars: 'Pick 1 to 5 stars.',
+    rateError: 'Could not save. If you have never opened the Calcalou app with this account, open it once first.',
+    rateOwn: 'This is your own page, so you cannot rate it.',
+    close: 'Close'
   };
   Object.keys(EN_ONLY).forEach(function (k) { STRINGS.en[k] = EN_ONLY[k]; });
 

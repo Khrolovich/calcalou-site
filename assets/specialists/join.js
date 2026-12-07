@@ -155,7 +155,7 @@ async function loadProfileFor(u) {
 
 async function onSubmit(e) {
   e.preventDefault();
-  const draft = C.profileFromForm(values(), city, F('terms').checked);
+  const draft = C.profileFromForm(values(), city, F('terms').checked, MARKET);
   const errors = C.validateProfile(draft);
   showErrors(errors, true);
   if (Object.keys(errors).length) return;

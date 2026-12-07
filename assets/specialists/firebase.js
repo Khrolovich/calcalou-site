@@ -3,7 +3,7 @@ import {
   getAuth, onAuthStateChanged, signInWithPopup, signOut, GoogleAuthProvider, OAuthProvider
 } from 'https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js';
 import {
-  getFirestore, collection, query, where, limit, getDocs, doc, getDoc, updateDoc, writeBatch, serverTimestamp
+  getFirestore, collection, query, where, limit, orderBy, getDocs, doc, getDoc, setDoc, updateDoc, deleteDoc, writeBatch, serverTimestamp
 } from 'https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js';
 
 const C = window.CalcalouSpecialists;
@@ -75,4 +75,28 @@ export async function saveOwnProfile(uid, draft, existing) {
 
 export function setOwnHidden(uid, hidden) {
   return updateDoc(doc(db, 'specialists', uid), { hidden, updatedAt: serverTimestamp() });
+}
+
+/** Visible reviews of a listing, newest first (the query carries the read rule's hidden filter). */
+export async function loadReviews(sid, max = 20) {
+  const q = query(collection(db, 'specialists', sid, 'reviews'), where('hidden', '==', false), orderBy('createdAt', 'desc'), limit(max));
+  const snap = await getDocs(q);
+  return snap.docs.map((d) => ({ ...d.data(), id: d.id, createdAt: toMillis(d.data().createdAt) }));
+}
+
+export async function loadOwnReview(sid, uid) {
+  const snap = await getDoc(doc(db, 'specialists', sid, 'reviews', uid));
+  return snap.exists() ? snap.data() : null;
+}
+
+/** One review per user per listing, keyed by the author's uid; the rules enforce the rest. */
+export function saveReview(sid, uid, { rating, text }, existing) {
+  const ref = doc(db, 'specialists', sid, 'reviews', uid);
+  const body = { rating, text: text || null, updatedAt: serverTimestamp() };
+  if (existing) return updateDoc(ref, body);
+  return setDoc(ref, { ...body, authorUid: uid, hidden: false, createdAt: serverTimestamp() });
+}
+
+export function deleteOwnReview(sid, uid) {
+  return deleteDoc(doc(db, 'specialists', sid, 'reviews', uid));
 }

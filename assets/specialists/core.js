@@ -92,6 +92,7 @@
     if (p.mode !== 'online' && p.workplace != null && !isStr(p.workplace, LIMITS.workplace[0], LIMITS.workplace[1])) e.workplace = 'length';
     if (!isStr(p.qualification, LIMITS.qualification[0], LIMITS.qualification[1])) e.qualification = 'length';
     if (p.termsVersion !== TERMS_VERSION) e.terms = 'required';
+    if (p.market != null && !Object.prototype.hasOwnProperty.call(MARKETS, p.market)) e.market = 'invalid';
     return e;
   }
 
@@ -212,12 +213,13 @@
     return starts.concat(contains).slice(0, limit || 8);
   }
 
-  function profileFromForm(v, city, termsAccepted) {
+  /** market is written only outside Poland, so Polish profiles keep the fields the deployed rules know. */
+  function profileFromForm(v, city, termsAccepted, market) {
     var text = function (s) { return String(s || '').trim(); };
     var online = v.mode === 'online';
     var price = text(v.priceFrom);
     var workplace = text(v.workplace);
-    return {
+    var p = {
       name: text(v.name),
       category: v.category || null,
       mode: v.mode || null,
@@ -234,6 +236,8 @@
       qualification: text(v.qualification),
       termsVersion: termsAccepted ? TERMS_VERSION : null
     };
+    if (market && marketOf(market) !== 'pl') p.market = marketOf(market);
+    return p;
   }
 
   /** The public card (specialists/{uid}) and the owner-only half (specialistPrivate/{uid}). */

@@ -64,10 +64,20 @@ function card(s, sample = false) {
     el('ul', { class: 'chips' }, ...(s.specialties || []).map((sp) => el('li', { class: 'chip', text: t('sp_' + sp) }))),
     el('p', { class: 'bio', text: s.bio }),
     el('p', { class: 'meta', text: [reviews, price].filter(Boolean).join(' · ') }),
+    !sample && FILTERED ? reviewsButton(s) : null,
     el('div', { class: 'foot' },
       el('span', { class: 'meta', text: (s.languages || []).map(languageName).join(', ') }),
       href ? el('a', { class: 'btn', href, target: '_blank', rel: 'nofollow noopener', text: t('contact'),
         'aria-label': `${t('contact')}: ${s.name}` }) : null));
+}
+
+// Ratings are open on the US pages first (one per signed-in Calcalou user; see firestore.rules).
+function reviewsButton(s) {
+  const b = el('button', { type: 'button', class: 'linkish', text: t('reviewsOpen'), 'aria-label': `${t('reviewsOpen')}: ${s.name}` });
+  b.addEventListener('click', () => import('./reviews.js')
+    .then((m) => m.openReviews(s, t, i18n.locale, b))
+    .catch((e) => console.error(e)));
+  return b;
 }
 
 function jitter(s) {

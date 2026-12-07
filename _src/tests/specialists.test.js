@@ -286,3 +286,31 @@ test('US pages are English only, unindexed, show the tagline and keep samples ap
   const samples = JSON.parse(read('assets/trainers/samples.json')).samples;
   assert.ok(samples.every((s) => s.id.startsWith('sample-') && s.clients === 0));
 });
+
+test('US sign-ups carry market us; Polish ones carry no market field at all', () => {
+  const v = { name: 'Jordan Lee', category: 'trainer', mode: 'online', languages: ['en'], specialties: ['beginners'],
+    bio: 'x'.repeat(50), contactType: 'website', contactValue: 'https://example.com', priceFrom: '60', qualification: 'NASM CPT' };
+  assert.equal(C.profileFromForm(v, null, true, 'us').market, 'us');
+  assert.ok(!('market' in C.profileFromForm(v, null, true, 'pl')));
+  assert.ok(!('market' in C.profileFromForm(v, null, true)));
+  assert.ok(!('market' in C.profileFromForm(v, null, true, '__proto__')));
+  assert.deepEqual(C.validateProfile(C.profileFromForm(v, null, true, 'us')), {});
+  assert.equal(C.validateProfile({ ...C.profileFromForm(v, null, true), market: 'de' }).market, 'invalid');
+});
+
+test('the reviews dialog writes only what the rules accept', () => {
+  const src = read('assets/specialists/firebase.js');
+  assert.match(src, /authorUid: uid, hidden: false, createdAt: serverTimestamp\(\)/);
+  assert.match(src, /where\('hidden', '==', false\)/);
+  assert.ok(S.STRINGS.en.rateStars(1) === '1 star' && S.STRINGS.en.rateStars(4) === '4 stars');
+});
+
+test('the opt-out page keeps the address out of server logs and search', () => {
+  const html = read('unsubscribe/index.html');
+  assert.match(html, /<meta name="robots" content="noindex">/);
+  assert.match(html, /<meta name="referrer" content="no-referrer">/);
+  const js = read('assets/specialists/unsubscribe.js');
+  assert.match(js, /location\.hash/);
+  assert.match(js, /history\.replaceState\(null, '', location\.pathname\)/);
+  assert.doesNotMatch(js, /location\.search/);
+});
