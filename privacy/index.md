@@ -113,7 +113,8 @@ as with meal photos.
 
 In version 1.1, if analytics is switched on (see 3.4), the name of the first recognised food
 is also sent to Firebase Analytics as an event parameter. From version 1.2 it is not: the
-analytics event says only whether the scan succeeded.
+analytics event says whether the scan succeeded and, where relevant, how many free scans are
+left and why it failed, but not what was recognised.
 
 From version 1.9 you can also describe a meal in words on the Add Entry screen and ask for
 an AI estimate. The same field also searches the food databases as you type (see 3.19), so
@@ -245,7 +246,9 @@ the payment; we never see your card number or billing address.
 
 We use **RevenueCat, Inc.** to check whether a subscription is active. RevenueCat receives
 your account user ID, the product purchased, the purchase and renewal or expiry dates, the
-store receipt and basic device and country data. Our server also asks RevenueCat whether
+store receipt and basic device and country data. While usage analytics is switched on (3.4),
+the app also gives RevenueCat its Firebase Analytics app instance identifier, so subscription
+events can be matched with analytics. Our server also asks RevenueCat whether
 your account has an active subscription before it accepts an AI scan.
 
 Our server also sends your account ID to RevenueCat to give Premium days earned through
@@ -278,9 +281,11 @@ on in **Profile**, and the app works the same without it. With your permission i
   totals (active and resting calories per day, the time of the last update and the kind of
   device, for example "iPhone") in your Calcalou account, together with a randomly generated
   installation identifier, the consent time and version, the sync time, and an estimate of the day's resting
-  calories. Individual samples, workouts and your weight are not uploaded. The synced totals and
-  their sync details are kept in your account until you turn the connection off on any of
-  your devices or delete your account; they are deleted then. Whether a
+  calories. Individual samples, workouts and your weight are not uploaded. The synced totals, the
+  installation identifier and the sync time are kept in your account until you turn the
+  connection off on any of your devices or delete your account; they are deleted then. The
+  consent time and version, and the installation identifier of the last syncing device, stay
+  in your account as a record of your choice until you delete your account. Whether a
   day met your goal can depend on them, and the streaks, achievements and challenges built
   from those days sync with your account (3.2);
 - **reads** your most recent weight from the last 30 days ("Weight" / "Body Mass"), to
@@ -435,9 +440,10 @@ The website has no accounts and sets no cookies of its own.
 - **Store buttons.** The App Store and Google Play links carry a campaign token naming the
   page or channel (for example `web-calc-en`), so Apple and Google can report to us how many
   store visits and installs each page brought, as totals. If you install from Google Play,
-  the same values reach the app as the install referrer; the app reads only an invite code
-  from it (3.13), and Firebase Analytics receives it only while usage analytics is switched on
-  (3.4).
+  the same values reach the app as the install referrer; the app reads an invite code and these
+  campaign values from it (3.13). Firebase Analytics receives the campaign values only while
+  usage analytics is switched on (3.4), and from version 1.10 the campaign name of an invite is
+  also kept on your device to open the matching in-app event.
 - **Videos.** Pages that show one of our short videos load its preview image from Google's
   YouTube image server (`i.ytimg.com`), so Google receives your IP address and browser
   details when the page opens. The player itself loads from `youtube-nocookie.com` only when
@@ -449,36 +455,37 @@ pages and channels bring visitors.
 ### 3.19 Food search (version 1.9 and later)
 
 When you type in the food field of the Add Entry screen (a food name or a meal description),
-the app sends the text, after a short pause and once it has at least two characters, with
-the app language to our server function (Firebase Cloud Functions, region `us-central1`). Our
-server looks the text up in two public food databases: Open Food Facts
+or pick a suggested spelling, the app sends the text, after a short pause and once it has at
+least three characters, with the app language to our server function (Firebase Cloud
+Functions, region `us-central1`). Our server looks the text up in Open Food Facts
 (search.openfoodfacts.org, see 3.14), which receives the search text, the language and our
-app name and version, and FoodData Central of the U.S. Department of Agriculture
-(api.nal.usda.gov), which receives the search text with our API key. When our server makes
-the search, neither receives your account ID, your IP address or your diary. Each is an
-independent controller of what it receives; see
-[https://world.openfoodfacts.org/privacy](https://world.openfoodfacts.org/privacy) and
-[https://www.usda.gov/privacy-policy](https://www.usda.gov/privacy-policy).
+app name and version, and in its own copy of FoodData Central, a public food database of the
+U.S. Department of Agriculture, so USDA receives nothing. When our server makes the search,
+Open Food Facts does not receive your account ID, your IP address or your diary. Open Food
+Facts is an independent controller of what it receives; see
+[https://world.openfoodfacts.org/privacy](https://world.openfoodfacts.org/privacy).
 
 To answer the same search faster, our server keeps the results under a one-way hash of the
-language and the search text, without any account ID; they expire after 30 days. To prevent
+language and the search text, without any account ID; they are reused for up to 30 days (one day for a search that found
+nothing) and deleted after 90 days. To prevent
 abuse it counts searches per account under a one-way hash of your account ID; these counters
 expire after one minute. Google removes expired records, usually within a further 24 hours.
 The search text is not written to our logs. The app also keeps the results of up to 100
 recent searches, with their search text, on your device to show them faster; results older
 than 7 days are not shown, and this cache is removed when newer searches replace it or when
 you remove the app. If you log a food you found, it is saved as a normal diary entry. Legal
-basis: performance of a contract (Art. 6(1)(b)); the search is made only when you type.
+basis: performance of a contract (Art. 6(1)(b)); the search is made only when you type or pick
+a suggested spelling.
 
-From version 1.10, if our server function does not answer while your device is online, the
+From version 1.10, if the search on our server fails or times out while your device is online, the
 app asks Open Food Facts directly (search.openfoodfacts.org), as it does for barcodes
 (3.14), at most 10 times a minute. Open Food Facts then receives the search text, the app
 language, your IP address and our app name and version, but not your account ID or your
-diary. Also from version 1.10, if usage analytics is switched on (3.4) and a search finds
-nothing, its text is sent to Firebase Analytics with that event, so we can add the missing
-foods: in lower case, at most 40 characters, and only if it is a short food name of up to
-three words. Text with a number, a link, an email address or a unit word is not sent, and
-neither is the text of a search that failed because of an outage.
+diary. Also from version 1.10, if usage analytics is switched on (3.4) and the food databases
+return nothing for a search, its text is sent to Firebase Analytics with that event, so we can
+add the missing foods: in lower case, at most 40 characters, and only if it has up to three
+words with no number, link or email address and none of a list of unit and amount words. No
+text is sent for a search that could not be made because of an outage or a lost connection.
 
 ## 4. Why we process this data, and on what legal basis
 
@@ -517,7 +524,7 @@ you control personalisation through the consent form and, on iOS, ATT.
 | Third-party AI service providers | Food photos, text read from a menu or label, or a meal description you typed, submitted for recognition | Processor | United States and other countries where they operate |
 | Google (Firebase Analytics, Crashlytics) | Analytics events, crash reports | Processor | United States |
 | Google (AdMob) | Device or installation identifiers (on Android including the Advertising ID), IP address and approximate location, device and app information, ad interaction data (3.8) | Independent controller | United States |
-| RevenueCat, Inc. | Subscription status and receipts | Processor | United States |
+| RevenueCat, Inc. | Subscription status and receipts; with usage analytics on, the Firebase Analytics app instance identifier (3.9) | Processor | United States |
 | Cloudflare, Inc. (Email Routing) | Anything you email to support@calcalou.com, passed on to our inbox | Processor | United States |
 | Cloudflare, Inc. (Web Analytics) | Visits to calcalou.com: page, referring site or campaign, country, device type and browser | Processor | United States |
 | Google (Firebase Hosting) | IP address and browser details when you open one of our `/go/` profile links; we keep only click counts per link | Processor | United States |
@@ -526,7 +533,6 @@ you control personalisation through the consent form and, on iOS, ATT.
 | Google (Gmail) | Our email replies to you, and anything you email us | Processor | United States |
 | Apple / Google Play | Your payment; we receive only the subscription status | Independent controllers | Per their own policies |
 | Open Food Facts | Barcode you look up, IP address, app name and version (3.14); from 1.9, food search text, language and app name and version, sent by our server (3.19); from 1.10, the same with your IP address, sent by the app when our server does not answer (3.19) | Independent controller | France |
-| U.S. Department of Agriculture (FoodData Central) | Food search text, sent by our server (3.19) | Independent controller | United States |
 | Resend | Emails we send you (account and trial notices, tips if you allow them): your email address, language and the email content; support alerts to our own inbox, with no personal content | Processor | United States |
 | Apple (App Attest) and Google (Play Integrity), via Firebase App Check | Attestation data about the app and device | Independent controllers | Per their own policies |
 
@@ -562,10 +568,10 @@ can ask us for details at support@calcalou.com.
 | Invite records | Kept without your account ID after you delete your account |
 | Free-scan record | Until you delete your account |
 | Free text-estimate record (`text_estimates`) | Expires 24 hours after your last estimate or attempt, removed usually within a further 24 hours; deleted with your account |
-| Food search results cache on our server (no account ID) | Expires after 30 days, removed usually within a further 24 hours |
+| Food search results cache on our server (no account ID) | Reused for up to 30 days, deleted after 90 days, removed usually within a further 24 hours |
 | Recent food searches on your device (up to 100) | Until replaced by newer searches or you remove the app; not shown after 7 days |
 | Food search counters (hashed account ID) | Expire after 1 minute, removed usually within a further 24 hours |
-| Server logs that carry an account ID (reward-grant failures, Premium checks) | 30 days |
+| Server logs that carry an account ID (reward-grant failures, Premium checks, failed automatic deletions of under-age accounts) | 30 days |
 | Subscription records | Kept by RevenueCat and the stores for as long as required for billing and tax purposes |
 
 ## 8. Security
