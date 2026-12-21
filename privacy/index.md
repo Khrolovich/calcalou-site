@@ -5,7 +5,7 @@ permalink: /privacy/
 
 # Privacy Policy for Calcalou Calorie Tracker
 
-**Last updated:** 2026-12-06
+**Last updated:** 2026-12-21
 
 **Applies to:** Calcalou Calorie Tracker for iOS and Android, version 1.1 and later
 
@@ -22,9 +22,9 @@ controller** for the processing described here.
 
 ## 2. What this policy covers
 
-This policy describes what the app actually does in versions 1.1 to 1.7: what data it
+This policy describes what the app actually does in versions 1.1 to 1.10: what data it
 collects, who it is sent to, why, how long it is kept, and what you can do about it. Where
-version 1.2, 1.3, 1.5 or 1.7 differs, we say so. Where a feature is optional, we say so. It also
+a later version differs, we say so. Where a feature is optional, we say so. It also
 covers our website, calcalou.com (see 3.18).
 
 Calcalou is a calorie-tracking tool, not a medical device. It does not diagnose, treat, or
@@ -454,8 +454,8 @@ the app language to our server function (Firebase Cloud Functions, region `us-ce
 server looks the text up in two public food databases: Open Food Facts
 (search.openfoodfacts.org, see 3.14), which receives the search text, the language and our
 app name and version, and FoodData Central of the U.S. Department of Agriculture
-(api.nal.usda.gov), which receives the search text with our API key. Neither receives your
-account ID, your IP address or your diary. Each is an
+(api.nal.usda.gov), which receives the search text with our API key. When our server makes
+the search, neither receives your account ID, your IP address or your diary. Each is an
 independent controller of what it receives; see
 [https://world.openfoodfacts.org/privacy](https://world.openfoodfacts.org/privacy) and
 [https://www.usda.gov/privacy-policy](https://www.usda.gov/privacy-policy).
@@ -469,6 +469,16 @@ recent searches, with their search text, on your device to show them faster; res
 than 7 days are not shown, and this cache is removed when newer searches replace it or when
 you remove the app. If you log a food you found, it is saved as a normal diary entry. Legal
 basis: performance of a contract (Art. 6(1)(b)); the search is made only when you type.
+
+From version 1.10, if our server function does not answer while your device is online, the
+app asks Open Food Facts directly (search.openfoodfacts.org), as it does for barcodes
+(3.14), at most 10 times a minute. Open Food Facts then receives the search text, the app
+language, your IP address and our app name and version, but not your account ID or your
+diary. Also from version 1.10, if usage analytics is switched on (3.4) and a search finds
+nothing, its text is sent to Firebase Analytics with that event, so we can add the missing
+foods: in lower case, at most 40 characters, and only if it is a short food name of up to
+three words. Text with a number, a link, an email address or a unit word is not sent, and
+neither is the text of a search that failed because of an outage.
 
 ## 4. Why we process this data, and on what legal basis
 
@@ -515,7 +525,7 @@ you control personalisation through the consent form and, on iOS, ATT.
 | Google (YouTube) | IP address and browser details when a page shows a video preview, and when you play a video | Independent controller | United States |
 | Google (Gmail) | Our email replies to you, and anything you email us | Processor | United States |
 | Apple / Google Play | Your payment; we receive only the subscription status | Independent controllers | Per their own policies |
-| Open Food Facts | Barcode you look up, IP address, app name and version (3.14); from 1.9, food search text, language and app name and version, sent by our server (3.19) | Independent controller | France |
+| Open Food Facts | Barcode you look up, IP address, app name and version (3.14); from 1.9, food search text, language and app name and version, sent by our server (3.19); from 1.10, the same with your IP address, sent by the app when our server does not answer (3.19) | Independent controller | France |
 | U.S. Department of Agriculture (FoodData Central) | Food search text, sent by our server (3.19) | Independent controller | United States |
 | Resend | Emails we send you (account and trial notices, tips if you allow them): your email address, language and the email content; support alerts to our own inbox, with no personal content | Processor | United States |
 | Apple (App Attest) and Google (Play Integrity), via Firebase App Check | Attestation data about the app and device | Independent controllers | Per their own policies |
