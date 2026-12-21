@@ -247,8 +247,8 @@ the payment; we never see your card number or billing address.
 We use **RevenueCat, Inc.** to check whether a subscription is active. RevenueCat receives
 your account user ID, the product purchased, the purchase and renewal or expiry dates, the
 store receipt and basic device and country data. While usage analytics is switched on (3.4),
-the app also gives RevenueCat its Firebase Analytics app instance identifier, so subscription
-events can be matched with analytics. Our server also asks RevenueCat whether
+the app also gives RevenueCat its Firebase Analytics app instance identifier and the install
+source and campaign (3.18), so subscription events can be matched with analytics. Our server also asks RevenueCat whether
 your account has an active subscription before it accepts an AI scan.
 
 Our server also sends your account ID to RevenueCat to give Premium days earned through
@@ -369,7 +369,7 @@ contract and our interest in preventing abuse (Art. 6(1)(b), (f)).
 
 **Reading invite links.** On iPhone the app reads the clipboard only when you tap the
 system Paste button. On Android it reads the Google Play install referrer once after
-install and keeps only the invite code in it.
+install and keeps the invite code and the campaign values in it (3.18).
 
 **Rewards.** When a friend logs food on 3 different days within 14 days, you both get 7
 days of Premium through RevenueCat. An inviter can earn at most 3 rewards a day and 10
@@ -441,8 +441,8 @@ The website has no accounts and sets no cookies of its own.
   page or channel (for example `web-calc-en`), so Apple and Google can report to us how many
   store visits and installs each page brought, as totals. If you install from Google Play,
   the same values reach the app as the install referrer; the app reads an invite code and these
-  campaign values from it (3.13). Firebase Analytics receives the campaign values only while
-  usage analytics is switched on (3.4), and from version 1.10 the campaign name of an invite is
+  campaign values from it (3.13). Firebase Analytics and RevenueCat (3.9) receive the campaign values
+  only while usage analytics is switched on (3.4), and from version 1.10 the campaign name of an invite is
   also kept on your device to open the matching in-app event.
 - **Videos.** Pages that show one of our short videos load its preview image from Google's
   YouTube image server (`i.ytimg.com`), so Google receives your IP address and browser
@@ -485,7 +485,8 @@ diary. Also from version 1.10, if usage analytics is switched on (3.4) and the f
 return nothing for a search, its text is sent to Firebase Analytics with that event, so we can
 add the missing foods: in lower case, at most 40 characters, and only if it has up to three
 words with no number, link or email address and none of a list of unit and amount words. No
-text is sent for a search that could not be made because of an outage or a lost connection.
+text is sent when our server did not answer or your device was offline; it is sent when our
+server answered with nothing, even if Open Food Facts was unavailable to it.
 
 ## 4. Why we process this data, and on what legal basis
 
@@ -524,7 +525,7 @@ you control personalisation through the consent form and, on iOS, ATT.
 | Third-party AI service providers | Food photos, text read from a menu or label, or a meal description you typed, submitted for recognition | Processor | United States and other countries where they operate |
 | Google (Firebase Analytics, Crashlytics) | Analytics events, crash reports | Processor | United States |
 | Google (AdMob) | Device or installation identifiers (on Android including the Advertising ID), IP address and approximate location, device and app information, ad interaction data (3.8) | Independent controller | United States |
-| RevenueCat, Inc. | Subscription status and receipts; with usage analytics on, the Firebase Analytics app instance identifier (3.9) | Processor | United States |
+| RevenueCat, Inc. | Subscription status and receipts; with usage analytics on, the Firebase Analytics app instance identifier and install source and campaign (3.9) | Processor | United States |
 | Cloudflare, Inc. (Email Routing) | Anything you email to support@calcalou.com, passed on to our inbox | Processor | United States |
 | Cloudflare, Inc. (Web Analytics) | Visits to calcalou.com: page, referring site or campaign, country, device type and browser | Processor | United States |
 | Google (Firebase Hosting) | IP address and browser details when you open one of our `/go/` profile links; we keep only click counts per link | Processor | United States |
