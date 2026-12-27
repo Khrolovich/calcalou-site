@@ -369,9 +369,20 @@
     .chip em { font-style: normal; font-size: 13px; font-weight: 800; color: #166534; margin-top: 4px; }
 
     .home2 .brand, .home2 .top .btn.sm, .home2 .lang li a { min-height: 44px; display: flex; align-items: center; }
+    .get { position: relative; }
+    .get summary { list-style: none; cursor: pointer; }
+    .get summary::-webkit-details-marker { display: none; }
+    .get-panel { position: absolute; right: 0; top: 56px; width: 236px; padding: 18px 16px 16px; background: #fff; border-radius: 20px; box-shadow: var(--shadow); text-align: center; }
+    .get-panel > img { width: 148px; height: 148px; margin: 0 auto; }
+    .get-panel p { margin: 6px 0 14px; font-size: 14px; line-height: 1.3; color: var(--text-2); }
+    .get-panel .stores { flex-direction: column; align-items: center; gap: 8px; }
+    .get-panel .stores img { height: 44px; }
+    .home2 .top .btn.get-direct, [data-platform="ios"] .get, [data-platform="android"] .get { display: none; }
+    [data-platform="ios"] .home2 .top .get-direct[data-store="ios"], [data-platform="android"] .home2 .top .get-direct[data-store="android"] { display: flex; }
     .home2 footer a { min-height: 44px; min-width: 44px; display: inline-flex; align-items: center; }
     .home2 .brand { flex: none; }
     @media (min-width: 701px) { .home2 .top nav > a.hide-sm { min-height: 44px; min-width: 44px; display: inline-flex; align-items: center; justify-content: center; } }
+    @media (max-width: 959px) { .home2 .top nav > a.signin { display: none; } }
     @media (max-width: 400px) { .home2 .brand { font-size: 18px; gap: 8px; } .home2 .brand img { width: 30px; height: 30px; } .home2 .top nav { gap: 8px; } .home2 .top .btn.sm { padding-inline: 11px; font-size: 13px; } .home2 .lang summary { padding-inline: 4px; } .home2 .sticky .btn { font-size: 15px; padding-inline: 10px; } }
     @media (max-width: 350px) { .home2 .brand { font-size: 16px; gap: 6px; } .home2 .top nav { gap: 4px; } .home2 .top .btn.sm { padding-inline: 8px; font-size: 12px; }
       .chip { max-width: 62%; right: 4%; padding: 10px 12px; gap: 8px; } .chip svg { width: 28px; height: 28px; padding: 5px; } .ring small { font-size: 10px; } .home2 .sticky .btn { font-size: 13px; } }
@@ -432,7 +443,20 @@
             <li><a href="/sv/" hreflang="sv" lang="sv">Svenska</a></li>
           </ul>
         </details>
-        <a class="btn sm" href="#get">Sækja appið</a>
+        <a class="hide-sm signin" href="https://app.calcalou.com/">Skrá inn</a>
+        <a class="btn sm get-direct" data-store="ios" href="https://apps.apple.com/app/apple-store/id6757434158?pt=128407090&amp;ct=web-site&amp;mt=8">Sækja appið</a>
+        <a class="btn sm get-direct" data-store="android" href="https://play.google.com/store/apps/details?id=com.khrolovich.calorietracker&amp;referrer=utm_source%3Dcalcalou.com%26utm_medium%3Dreferral%26utm_campaign%3Dweb-site">Sækja appið</a>
+        <details class="get">
+          <summary class="btn sm">Sækja appið</summary>
+          <div class="get-panel">
+            <img src="/assets/qr/site.svg" alt="" width="148" height="148" loading="lazy" data-get-qr>
+            <p>Skannaðu með myndavél símans</p>
+            <div class="stores">
+  <a data-store="ios" href="https://apps.apple.com/app/apple-store/id6757434158?pt=128407090&amp;ct=web-site&amp;mt=8"><img src="/assets/img/badge-app-store-en.svg" alt="Sækja í App Store" width="150" height="50" loading="lazy"></a>
+  <a data-store="android" href="https://play.google.com/store/apps/details?id=com.khrolovich.calorietracker&amp;referrer=utm_source%3Dcalcalou.com%26utm_medium%3Dreferral%26utm_campaign%3Dweb-site"><img src="/assets/img/badge-google-play-en-50.webp" srcset="/assets/img/badge-google-play-en-50.webp 1x, /assets/img/badge-google-play-en-100.webp 2x" alt="Fáðu það á Google Play" width="168" height="50" loading="lazy"></a>
+</div>
+          </div>
+        </details>
       </nav>
     </div>
   </header>
@@ -568,7 +592,7 @@
           <details><summary>Getur Calcalou fylgst með próteini?</summary><p>Já. Skráðu prótein með hverri færslu, settu daglegt markmið út frá líkamsþyngd eða sláðu inn þitt eigið og sjáðu það við hlið hitaeininganna. Myndskönnun með gervigreind metur prótein, fitu og kolvetni fyrir hverja fæðu; strikamerki og handvirkar færslur eru ókeypis. Matið getur verið rangt, svo athugaðu merkimiða þegar það skiptir máli.</p></details>
           <details><summary>Hver er Lou?</summary><p>Lou er litla persónan sem býr í appinu. Lou bregst við því sem þú skráir, fagnar röðunum þínum og ýtir varlega við þér þegar þú sleppir degi.</p></details>
           <details><summary>Hversu nákvæmt er matið út frá myndum?</summary><p>Myndskönnun gefur fljótlegt mat, ekki rannsóknarstofumælingu. Allar hitaeiningatölur í Calcalou eru áætlaðar. Þetta er vellíðunarapp, ekki lækningatæki: talaðu við lækni eða næringarfræðing áður en þú gerir miklar breytingar á mataræðinu.</p></details>
-          <details><summary>Á hvaða tækjum virkar það?</summary><p>iPhone, iPad og Android-símum. Haltu áfram með Apple (iPhone og iPad), Google eða tölvupósti og dagbókin, raðirnar og stigin samstillast milli tækja.</p></details>
+          <details><summary>Á hvaða tækjum virkar það?</summary><p>iPhone, iPad og Android-símum. Haltu áfram með Apple (iPhone og iPad), Google eða tölvupósti og dagbókin, raðirnar og stigin samstillast milli tækja. <a href="https://app.calcalou.com/">Calcalou-dagbókin þín og tölfræði í vafranum.</a></p></details>
           <details><summary>Hvað verður um gögnin mín?</summary><p>Matardagbókin þín tilheyrir þér og er aldrei seld. Þú getur eytt aðganginum þínum og öllum gögnum hans hvenær sem er. <a href="/delete-account/">Svona eyðir þú aðganginum</a></p></details>
         </div>
         <p class="faq-more"><a href="/is/hvad-er-calcalou/">Hvað er Calcalou? Hitaeininga- og próteinteljari</a></p>
@@ -591,6 +615,7 @@
   <footer>
     <div class="wrap">
       <ul>
+        <li><a href="https://app.calcalou.com/">Skrá inn</a></li>
         <li><a href="/privacy/">Persónuverndarstefna</a></li>
         <li><a href="/is/terms/">Notkunarskilmálar</a></li>
         <li><a href="/support/">Aðstoð</a></li>

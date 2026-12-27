@@ -369,9 +369,20 @@
     .chip em { font-style: normal; font-size: 13px; font-weight: 800; color: #166534; margin-top: 4px; }
 
     .home2 .brand, .home2 .top .btn.sm, .home2 .lang li a { min-height: 44px; display: flex; align-items: center; }
+    .get { position: relative; }
+    .get summary { list-style: none; cursor: pointer; }
+    .get summary::-webkit-details-marker { display: none; }
+    .get-panel { position: absolute; right: 0; top: 56px; width: 236px; padding: 18px 16px 16px; background: #fff; border-radius: 20px; box-shadow: var(--shadow); text-align: center; }
+    .get-panel > img { width: 148px; height: 148px; margin: 0 auto; }
+    .get-panel p { margin: 6px 0 14px; font-size: 14px; line-height: 1.3; color: var(--text-2); }
+    .get-panel .stores { flex-direction: column; align-items: center; gap: 8px; }
+    .get-panel .stores img { height: 44px; }
+    .home2 .top .btn.get-direct, [data-platform="ios"] .get, [data-platform="android"] .get { display: none; }
+    [data-platform="ios"] .home2 .top .get-direct[data-store="ios"], [data-platform="android"] .home2 .top .get-direct[data-store="android"] { display: flex; }
     .home2 footer a { min-height: 44px; min-width: 44px; display: inline-flex; align-items: center; }
     .home2 .brand { flex: none; }
     @media (min-width: 701px) { .home2 .top nav > a.hide-sm { min-height: 44px; min-width: 44px; display: inline-flex; align-items: center; justify-content: center; } }
+    @media (max-width: 959px) { .home2 .top nav > a.signin { display: none; } }
     @media (max-width: 400px) { .home2 .brand { font-size: 18px; gap: 8px; } .home2 .brand img { width: 30px; height: 30px; } .home2 .top nav { gap: 8px; } .home2 .top .btn.sm { padding-inline: 11px; font-size: 13px; } .home2 .lang summary { padding-inline: 4px; } .home2 .sticky .btn { font-size: 15px; padding-inline: 10px; } }
     @media (max-width: 350px) { .home2 .brand { font-size: 16px; gap: 6px; } .home2 .top nav { gap: 4px; } .home2 .top .btn.sm { padding-inline: 8px; font-size: 12px; }
       .chip { max-width: 62%; right: 4%; padding: 10px 12px; gap: 8px; } .chip svg { width: 28px; height: 28px; padding: 5px; } .ring small { font-size: 10px; } .home2 .sticky .btn { font-size: 13px; } }
@@ -432,7 +443,20 @@
             <li><a href="/sv/" hreflang="sv" lang="sv">Svenska</a></li>
           </ul>
         </details>
-        <a class="btn sm" href="#get">Преземи ја апликацијата</a>
+        <a class="hide-sm signin" href="https://app.calcalou.com/">Најави се</a>
+        <a class="btn sm get-direct" data-store="ios" href="https://apps.apple.com/app/apple-store/id6757434158?pt=128407090&amp;ct=web-site&amp;mt=8">Преземи ја апликацијата</a>
+        <a class="btn sm get-direct" data-store="android" href="https://play.google.com/store/apps/details?id=com.khrolovich.calorietracker&amp;referrer=utm_source%3Dcalcalou.com%26utm_medium%3Dreferral%26utm_campaign%3Dweb-site">Преземи ја апликацијата</a>
+        <details class="get">
+          <summary class="btn sm">Преземи ја апликацијата</summary>
+          <div class="get-panel">
+            <img src="/assets/qr/site.svg" alt="" width="148" height="148" loading="lazy" data-get-qr>
+            <p>Скенирајте со камерата на телефонот</p>
+            <div class="stores">
+  <a data-store="ios" href="https://apps.apple.com/app/apple-store/id6757434158?pt=128407090&amp;ct=web-site&amp;mt=8"><img src="/assets/img/badge-app-store-en.svg" alt="Преземете од App Store" width="150" height="50" loading="lazy"></a>
+  <a data-store="android" href="https://play.google.com/store/apps/details?id=com.khrolovich.calorietracker&amp;referrer=utm_source%3Dcalcalou.com%26utm_medium%3Dreferral%26utm_campaign%3Dweb-site"><img src="/assets/img/badge-google-play-en-50.webp" srcset="/assets/img/badge-google-play-en-50.webp 1x, /assets/img/badge-google-play-en-100.webp 2x" alt="Преземете од Google Play" width="168" height="50" loading="lazy"></a>
+</div>
+          </div>
+        </details>
       </nav>
     </div>
   </header>
@@ -568,7 +592,7 @@
           <details><summary>Може ли Calcalou да следи протеини?</summary><p>Да. Запишувајте протеини со секој внес, поставете дневна цел според телесната тежина или внесете своја и гледајте ја до калориите. Скенирањето фотографии со ВИ ги проценува протеините, мастите и јаглехидратите за секоја намирница; баркодовите и рачните внесови се бесплатни. Процените може да бидат погрешни, затоа проверувајте ги етикетите кога е важно.</p></details>
           <details><summary>Кој е Lou?</summary><p>Lou е малиот лик што живее во апликацијата. Lou реагира на она што го запишувате, ги слави вашите низи и нежно ве потсетува кога ќе прескокнете ден.</p></details>
           <details><summary>Колку се точни процените од фотографија?</summary><p>Скенирањето фотографии дава брза процена, а не лабораториско мерење. Сите бројки за калории во Calcalou се процени. Ова е апликација за благосостојба, а не медицински уред: пред големи промени во исхраната, разговарајте со лекар или сертифициран нутриционист.</p></details>
-          <details><summary>На кои уреди работи?</summary><p>iPhone, iPad и Android телефони. Продолжете со Apple (iPhone и iPad), Google или е-пошта, а вашиот дневник, низите и нивоата се синхронизираат меѓу уредите.</p></details>
+          <details><summary>На кои уреди работи?</summary><p>iPhone, iPad и Android телефони. Продолжете со Apple (iPhone и iPad), Google или е-пошта, а вашиот дневник, низите и нивоата се синхронизираат меѓу уредите. <a href="https://app.calcalou.com/">Вашиот Calcalou дневник и статистика во прелистувачот.</a></p></details>
           <details><summary>Што се случува со моите податоци?</summary><p>Вашиот дневник за исхрана се ваши податоци и никогаш не се продава. Можете во секое време да ја избришете сметката и сите нејзини податоци. <a href="/delete-account/">Како да ја избришете сметката</a></p></details>
         </div>
         <p class="faq-more"><a href="/mk/shto-e-calcalou/">Што е Calcalou? Бројач на калории и протеини</a></p>
@@ -591,6 +615,7 @@
   <footer>
     <div class="wrap">
       <ul>
+        <li><a href="https://app.calcalou.com/">Најави се</a></li>
         <li><a href="/privacy/">Политика за приватност</a></li>
         <li><a href="/mk/terms/">Услови за користење</a></li>
         <li><a href="/support/">Поддршка</a></li>

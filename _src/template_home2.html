@@ -90,7 +90,17 @@
 {%- endfor %}
           </ul>
         </details>
-        <a class="btn sm" href="#get">{{ t['nav.get'] }}</a>
+        <a class="hide-sm signin" href="{{ web_app }}">{{ t['nav.signin'] }}</a>
+        <a class="btn sm get-direct" data-store="ios" href="{{ links.ios }}">{{ t['nav.get'] }}</a>
+        <a class="btn sm get-direct" data-store="android" href="{{ links.android }}">{{ t['nav.get'] }}</a>
+        <details class="get">
+          <summary class="btn sm">{{ t['nav.get'] }}</summary>
+          <div class="get-panel">
+            <img src="/assets/qr/site.svg" alt="" width="148" height="148" loading="lazy" data-get-qr>
+            <p>{{ t['get.scan'] }}</p>
+            {{ stores() }}
+          </div>
+        </details>
       </nav>
     </div>
   </header>
@@ -196,9 +206,10 @@
       <div class="wrap">
         <h2 id="faq-title" class="center">{{ t['faq.title'] }}</h2>
         <div class="list">
-{%- for k in ["free", "protein", "lou", "accuracy", "devices"] %}
+{%- for k in ["free", "protein", "lou", "accuracy"] %}
           <details><summary>{{ t['faq.' ~ k ~ '.q'] }}</summary><p>{{ t['faq.' ~ k ~ '.a'] }}</p></details>
 {%- endfor %}
+          <details><summary>{{ t['faq.devices.q'] }}</summary><p>{{ t['faq.devices.a'] }} <a href="{{ web_app }}">{{ t['faq.devices.web'] }}</a></p></details>
           <details><summary>{{ t['faq.data.q'] }}</summary><p>{{ t['faq.data.a'] }} <a href="/delete-account/">{{ t['faq.data.link'] }}</a></p></details>
         </div>
         <p class="faq-more"><a href="{{ about(lang).path }}">{{ about(lang).title }}</a></p>
@@ -218,6 +229,7 @@
   <footer>
     <div class="wrap">
       <ul>
+        <li><a href="{{ web_app }}">{{ t['nav.signin'] }}</a></li>
         <li><a href="/privacy/">{{ t['footer.privacy'] }}</a></li>
         <li><a href="{{ terms_path(lang) }}">{{ t['footer.terms'] }}</a></li>
         <li><a href="/support/">{{ t['footer.support'] }}</a></li>

@@ -369,9 +369,20 @@
     .chip em { font-style: normal; font-size: 13px; font-weight: 800; color: #166534; margin-top: 4px; }
 
     .home2 .brand, .home2 .top .btn.sm, .home2 .lang li a { min-height: 44px; display: flex; align-items: center; }
+    .get { position: relative; }
+    .get summary { list-style: none; cursor: pointer; }
+    .get summary::-webkit-details-marker { display: none; }
+    .get-panel { position: absolute; right: 0; top: 56px; width: 236px; padding: 18px 16px 16px; background: #fff; border-radius: 20px; box-shadow: var(--shadow); text-align: center; }
+    .get-panel > img { width: 148px; height: 148px; margin: 0 auto; }
+    .get-panel p { margin: 6px 0 14px; font-size: 14px; line-height: 1.3; color: var(--text-2); }
+    .get-panel .stores { flex-direction: column; align-items: center; gap: 8px; }
+    .get-panel .stores img { height: 44px; }
+    .home2 .top .btn.get-direct, [data-platform="ios"] .get, [data-platform="android"] .get { display: none; }
+    [data-platform="ios"] .home2 .top .get-direct[data-store="ios"], [data-platform="android"] .home2 .top .get-direct[data-store="android"] { display: flex; }
     .home2 footer a { min-height: 44px; min-width: 44px; display: inline-flex; align-items: center; }
     .home2 .brand { flex: none; }
     @media (min-width: 701px) { .home2 .top nav > a.hide-sm { min-height: 44px; min-width: 44px; display: inline-flex; align-items: center; justify-content: center; } }
+    @media (max-width: 959px) { .home2 .top nav > a.signin { display: none; } }
     @media (max-width: 400px) { .home2 .brand { font-size: 18px; gap: 8px; } .home2 .brand img { width: 30px; height: 30px; } .home2 .top nav { gap: 8px; } .home2 .top .btn.sm { padding-inline: 11px; font-size: 13px; } .home2 .lang summary { padding-inline: 4px; } .home2 .sticky .btn { font-size: 15px; padding-inline: 10px; } }
     @media (max-width: 350px) { .home2 .brand { font-size: 16px; gap: 6px; } .home2 .top nav { gap: 4px; } .home2 .top .btn.sm { padding-inline: 8px; font-size: 12px; }
       .chip { max-width: 62%; right: 4%; padding: 10px 12px; gap: 8px; } .chip svg { width: 28px; height: 28px; padding: 5px; } .ring small { font-size: 10px; } .home2 .sticky .btn { font-size: 13px; } }
@@ -432,7 +443,20 @@
             <li><a href="/sv/" hreflang="sv" lang="sv">Svenska</a></li>
           </ul>
         </details>
-        <a class="btn sm" href="#get">Tətbiqi yükləyin</a>
+        <a class="hide-sm signin" href="https://app.calcalou.com/">Daxil ol</a>
+        <a class="btn sm get-direct" data-store="ios" href="https://apps.apple.com/app/apple-store/id6757434158?pt=128407090&amp;ct=web-site&amp;mt=8">Tətbiqi yükləyin</a>
+        <a class="btn sm get-direct" data-store="android" href="https://play.google.com/store/apps/details?id=com.khrolovich.calorietracker&amp;referrer=utm_source%3Dcalcalou.com%26utm_medium%3Dreferral%26utm_campaign%3Dweb-site">Tətbiqi yükləyin</a>
+        <details class="get">
+          <summary class="btn sm">Tətbiqi yükləyin</summary>
+          <div class="get-panel">
+            <img src="/assets/qr/site.svg" alt="" width="148" height="148" loading="lazy" data-get-qr>
+            <p>Telefonunuzun kamerası ilə skan edin</p>
+            <div class="stores">
+  <a data-store="ios" href="https://apps.apple.com/app/apple-store/id6757434158?pt=128407090&amp;ct=web-site&amp;mt=8"><img src="/assets/img/badge-app-store-en.svg" alt="App Store-dan yükləyin" width="150" height="50" loading="lazy"></a>
+  <a data-store="android" href="https://play.google.com/store/apps/details?id=com.khrolovich.calorietracker&amp;referrer=utm_source%3Dcalcalou.com%26utm_medium%3Dreferral%26utm_campaign%3Dweb-site"><img src="/assets/img/badge-google-play-en-50.webp" srcset="/assets/img/badge-google-play-en-50.webp 1x, /assets/img/badge-google-play-en-100.webp 2x" alt="Google Play-dən əldə edin" width="168" height="50" loading="lazy"></a>
+</div>
+          </div>
+        </details>
       </nav>
     </div>
   </header>
@@ -568,7 +592,7 @@
           <details><summary>Calcalou zülalı izləyə bilirmi?</summary><p>Bəli. Hər qeydlə zülalı yazın, bədən çəkinizə görə gündəlik hədəf qoyun və ya özünüzünkünü daxil edin və onu kalorilərin yanında görün. Sİ şəkil skanları hər qida üçün zülal, yağ və karbohidratları təxmin edir; barkodlar və əllə qeydlər pulsuzdur. Təxminlər səhv ola bilər, ona görə vacib olanda etiketləri yoxlayın.</p></details>
           <details><summary>Lou kimdir?</summary><p>Lou tətbiqdə yaşayan balaca personajdır. Lou qeyd etdiklərinizə reaksiya verir, seriyalarınızı qeyd edir və bir günü buraxanda sizi yumşaqca həvəsləndirir.</p></details>
           <details><summary>Şəkil təxminləri nə qədər dəqiqdir?</summary><p>Şəkil skanı laboratoriya ölçüsü yox, sürətli təxmin verir. Calcalou-dakı bütün kalori rəqəmləri təxminidir. Bu, tibbi cihaz deyil, sağlamlıq tətbiqidir: pəhrizinizdə böyük dəyişiklik etməzdən əvvəl həkim və ya dietoloqla məsləhətləşin.</p></details>
-          <details><summary>Hansı cihazlarda işləyir?</summary><p>iPhone, iPad və Android telefonlarda. Apple (iPhone və iPad), Google və ya e-poçt ilə davam edin, gündəliyiniz, seriyalarınız və səviyyələriniz cihazlar arasında sinxronlaşacaq.</p></details>
+          <details><summary>Hansı cihazlarda işləyir?</summary><p>iPhone, iPad və Android telefonlarda. Apple (iPhone və iPad), Google və ya e-poçt ilə davam edin, gündəliyiniz, seriyalarınız və səviyyələriniz cihazlar arasında sinxronlaşacaq. <a href="https://app.calcalou.com/">Calcalou gündəliyiniz və statistikanız brauzerdə.</a></p></details>
           <details><summary>Məlumatlarımla nə baş verir?</summary><p>Qida gündəliyiniz sizin məlumatınızdır və heç vaxt satılmır. Hesabınızı və onun bütün məlumatlarını istənilən vaxt silə bilərsiniz. <a href="/delete-account/">Hesabı necə silmək olar</a></p></details>
         </div>
         <p class="faq-more"><a href="/az/calcalou-nedir/">Calcalou nədir? Kalori və zülal sayğacı</a></p>
@@ -591,6 +615,7 @@
   <footer>
     <div class="wrap">
       <ul>
+        <li><a href="https://app.calcalou.com/">Daxil ol</a></li>
         <li><a href="/privacy/">Məxfilik siyasəti</a></li>
         <li><a href="/az/terms/">İstifadə şərtləri</a></li>
         <li><a href="/support/">Dəstək</a></li>

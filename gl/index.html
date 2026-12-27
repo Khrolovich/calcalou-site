@@ -369,9 +369,20 @@
     .chip em { font-style: normal; font-size: 13px; font-weight: 800; color: #166534; margin-top: 4px; }
 
     .home2 .brand, .home2 .top .btn.sm, .home2 .lang li a { min-height: 44px; display: flex; align-items: center; }
+    .get { position: relative; }
+    .get summary { list-style: none; cursor: pointer; }
+    .get summary::-webkit-details-marker { display: none; }
+    .get-panel { position: absolute; right: 0; top: 56px; width: 236px; padding: 18px 16px 16px; background: #fff; border-radius: 20px; box-shadow: var(--shadow); text-align: center; }
+    .get-panel > img { width: 148px; height: 148px; margin: 0 auto; }
+    .get-panel p { margin: 6px 0 14px; font-size: 14px; line-height: 1.3; color: var(--text-2); }
+    .get-panel .stores { flex-direction: column; align-items: center; gap: 8px; }
+    .get-panel .stores img { height: 44px; }
+    .home2 .top .btn.get-direct, [data-platform="ios"] .get, [data-platform="android"] .get { display: none; }
+    [data-platform="ios"] .home2 .top .get-direct[data-store="ios"], [data-platform="android"] .home2 .top .get-direct[data-store="android"] { display: flex; }
     .home2 footer a { min-height: 44px; min-width: 44px; display: inline-flex; align-items: center; }
     .home2 .brand { flex: none; }
     @media (min-width: 701px) { .home2 .top nav > a.hide-sm { min-height: 44px; min-width: 44px; display: inline-flex; align-items: center; justify-content: center; } }
+    @media (max-width: 959px) { .home2 .top nav > a.signin { display: none; } }
     @media (max-width: 400px) { .home2 .brand { font-size: 18px; gap: 8px; } .home2 .brand img { width: 30px; height: 30px; } .home2 .top nav { gap: 8px; } .home2 .top .btn.sm { padding-inline: 11px; font-size: 13px; } .home2 .lang summary { padding-inline: 4px; } .home2 .sticky .btn { font-size: 15px; padding-inline: 10px; } }
     @media (max-width: 350px) { .home2 .brand { font-size: 16px; gap: 6px; } .home2 .top nav { gap: 4px; } .home2 .top .btn.sm { padding-inline: 8px; font-size: 12px; }
       .chip { max-width: 62%; right: 4%; padding: 10px 12px; gap: 8px; } .chip svg { width: 28px; height: 28px; padding: 5px; } .ring small { font-size: 10px; } .home2 .sticky .btn { font-size: 13px; } }
@@ -432,7 +443,20 @@
             <li><a href="/sv/" hreflang="sv" lang="sv">Svenska</a></li>
           </ul>
         </details>
-        <a class="btn sm" href="#get">Descargar a app</a>
+        <a class="hide-sm signin" href="https://app.calcalou.com/">Iniciar sesión</a>
+        <a class="btn sm get-direct" data-store="ios" href="https://apps.apple.com/app/apple-store/id6757434158?pt=128407090&amp;ct=web-site&amp;mt=8">Descargar a app</a>
+        <a class="btn sm get-direct" data-store="android" href="https://play.google.com/store/apps/details?id=com.khrolovich.calorietracker&amp;referrer=utm_source%3Dcalcalou.com%26utm_medium%3Dreferral%26utm_campaign%3Dweb-site">Descargar a app</a>
+        <details class="get">
+          <summary class="btn sm">Descargar a app</summary>
+          <div class="get-panel">
+            <img src="/assets/qr/site.svg" alt="" width="148" height="148" loading="lazy" data-get-qr>
+            <p>Escanea coa cámara do móbil</p>
+            <div class="stores">
+  <a data-store="ios" href="https://apps.apple.com/app/apple-store/id6757434158?pt=128407090&amp;ct=web-site&amp;mt=8"><img src="/assets/img/badge-app-store-en.svg" alt="Descargar na App Store" width="150" height="50" loading="lazy"></a>
+  <a data-store="android" href="https://play.google.com/store/apps/details?id=com.khrolovich.calorietracker&amp;referrer=utm_source%3Dcalcalou.com%26utm_medium%3Dreferral%26utm_campaign%3Dweb-site"><img src="/assets/img/badge-google-play-en-50.webp" srcset="/assets/img/badge-google-play-en-50.webp 1x, /assets/img/badge-google-play-en-100.webp 2x" alt="Dispoñible en Google Play" width="168" height="50" loading="lazy"></a>
+</div>
+          </div>
+        </details>
       </nav>
     </div>
   </header>
@@ -568,7 +592,7 @@
           <details><summary>Calcalou pode contar proteínas?</summary><p>Si. Rexistra as proteínas en cada entrada, fixa un obxectivo diario segundo o teu peso ou introduce o teu, e velo xunto ás calorías. Os escaneos de fotos con IA estiman as proteínas, as graxas e os hidratos de cada alimento; os códigos de barras e as entradas manuais son de balde. As estimacións poden fallar, así que revisa as etiquetas cando importe.</p></details>
           <details><summary>Quen é Lou?</summary><p>Lou é o personaxe pequeniño que vive na app. Lou reacciona ao que rexistras, celebra as túas rachas e anímate con agarimo cando saltas un día.</p></details>
           <details><summary>Que precisión teñen as estimacións das fotos?</summary><p>Os escaneos de fotos dan unha estimación rápida, non unha medición de laboratorio. Todas as cifras de calorías de Calcalou son estimacións. É unha app de benestar, non un produto sanitario: fala cun médico ou cun dietista-nutricionista antes de facer grandes cambios na túa dieta.</p></details>
-          <details><summary>En que dispositivos funciona?</summary><p>En iPhone, iPad e teléfonos Android. Continúa con Apple (iPhone e iPad), Google ou correo electrónico, e o teu diario, as rachas e os niveis sincronízanse entre dispositivos.</p></details>
+          <details><summary>En que dispositivos funciona?</summary><p>En iPhone, iPad e teléfonos Android. Continúa con Apple (iPhone e iPad), Google ou correo electrónico, e o teu diario, as rachas e os niveis sincronízanse entre dispositivos. <a href="https://app.calcalou.com/">O teu diario e as estatísticas de Calcalou, no navegador.</a></p></details>
           <details><summary>Que pasa cos meus datos?</summary><p>O teu diario de comidas son datos teus e nunca se vende. Podes eliminar a túa conta e todos os seus datos cando queiras. <a href="/delete-account/">Como eliminar a túa conta</a></p></details>
         </div>
         <p class="faq-more"><a href="/gl/que-e-calcalou/">Que é Calcalou? Contador de calorías e proteínas</a></p>
@@ -591,6 +615,7 @@
   <footer>
     <div class="wrap">
       <ul>
+        <li><a href="https://app.calcalou.com/">Iniciar sesión</a></li>
         <li><a href="/privacy/">Política de privacidade</a></li>
         <li><a href="/gl/terms/">Condicións de uso</a></li>
         <li><a href="/support/">Asistencia</a></li>

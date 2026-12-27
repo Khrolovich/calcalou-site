@@ -118,6 +118,55 @@ test('every locale page: required links, store hooks, assets exist, approved mas
   }
 });
 
+test('header of every landing page: Get the app reaches a store or the QR panel, Sign in reaches the web app', () => {
+  const paths = JSON.parse(execFileSync('python3', ['-c',
+    'import json, sys; sys.path.insert(0, "_src"); from build import HOME_LOCALES; print(json.dumps([p for _, p, *_ in HOME_LOCALES]))'],
+  { cwd: SITE, encoding: 'utf8' }));
+  assert.ok(paths.length > 40, `only ${paths.length} landing pages`);
+  for (const p of paths) {
+    const file = path.join(SITE, p, 'index.html');
+    const html = fs.readFileSync(file, 'utf8');
+    const header = html.slice(html.indexOf('<header'), html.indexOf('</header>'));
+    assert.ok(!header.includes('href="#get"'), `${file}: the header button points at the hero it sits on`);
+    for (const needle of ['class="btn sm get-direct" data-store="ios"', 'class="btn sm get-direct" data-store="android"',
+      '<details class="get">', 'src="/assets/qr/site.svg"', 'class="hide-sm signin" href="https://app.calcalou.com/"']) {
+      assert.ok(header.includes(needle), `${file}: header misses ${needle}`);
+    }
+    assert.equal(html.split('href="https://app.calcalou.com/"').length - 1, 3, `${file}: web app links (header, FAQ, footer)`);
+  }
+  assert.ok(fs.readFileSync(path.join(SITE, 'assets', 'qr', 'site.svg'), 'utf8').includes('data-text="https://calcalou.com/go/site/"'));
+});
+
+test('header menus: a click elsewhere closes them, Escape closes them and returns focus', () => {
+  const handlers = {};
+  let focused = null;
+  const menu = (name) => ({
+    open: true,
+    removeAttribute(key) { if (key === 'open') this.open = false; },
+    querySelector: () => ({ focus() { focused = name; } }),
+    contains: (el) => el === name
+  });
+  const lang = menu('lang');
+  const get = menu('get');
+  const doc = {
+    documentElement: { setAttribute() {} },
+    activeElement: 'get',
+    querySelectorAll: (selector) => (selector === '.top details[open]' ? [lang, get].filter((m) => m.open) : []),
+    querySelector: () => null,
+    addEventListener(type, fn) { handlers[type] = fn; }
+  };
+  L.init(doc, { URLSearchParams, location: { search: '' }, navigator: { userAgent: 'Macintosh' } });
+  handlers.click({ target: { closest: () => get } });
+  assert.deepEqual([lang.open, get.open, focused], [false, true, null]);
+  handlers.keydown({ key: 'Enter' });
+  assert.equal(get.open, true);
+  handlers.keydown({ key: 'Escape' });
+  assert.deepEqual([get.open, focused], [false, 'get']);
+  lang.open = true;
+  handlers.click({ target: { closest: () => null } });
+  assert.equal(lang.open, false);
+});
+
 test('legal and ads files are untouched', () => {
   execFileSync('git', ['--no-optional-locks', '-C', SITE, 'diff', '--quiet', 'HEAD', '--', 'privacy', 'support', 'delete-account', 'app-ads.txt', 'CNAME']);
 });

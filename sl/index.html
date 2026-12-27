@@ -369,9 +369,20 @@
     .chip em { font-style: normal; font-size: 13px; font-weight: 800; color: #166534; margin-top: 4px; }
 
     .home2 .brand, .home2 .top .btn.sm, .home2 .lang li a { min-height: 44px; display: flex; align-items: center; }
+    .get { position: relative; }
+    .get summary { list-style: none; cursor: pointer; }
+    .get summary::-webkit-details-marker { display: none; }
+    .get-panel { position: absolute; right: 0; top: 56px; width: 236px; padding: 18px 16px 16px; background: #fff; border-radius: 20px; box-shadow: var(--shadow); text-align: center; }
+    .get-panel > img { width: 148px; height: 148px; margin: 0 auto; }
+    .get-panel p { margin: 6px 0 14px; font-size: 14px; line-height: 1.3; color: var(--text-2); }
+    .get-panel .stores { flex-direction: column; align-items: center; gap: 8px; }
+    .get-panel .stores img { height: 44px; }
+    .home2 .top .btn.get-direct, [data-platform="ios"] .get, [data-platform="android"] .get { display: none; }
+    [data-platform="ios"] .home2 .top .get-direct[data-store="ios"], [data-platform="android"] .home2 .top .get-direct[data-store="android"] { display: flex; }
     .home2 footer a { min-height: 44px; min-width: 44px; display: inline-flex; align-items: center; }
     .home2 .brand { flex: none; }
     @media (min-width: 701px) { .home2 .top nav > a.hide-sm { min-height: 44px; min-width: 44px; display: inline-flex; align-items: center; justify-content: center; } }
+    @media (max-width: 959px) { .home2 .top nav > a.signin { display: none; } }
     @media (max-width: 400px) { .home2 .brand { font-size: 18px; gap: 8px; } .home2 .brand img { width: 30px; height: 30px; } .home2 .top nav { gap: 8px; } .home2 .top .btn.sm { padding-inline: 11px; font-size: 13px; } .home2 .lang summary { padding-inline: 4px; } .home2 .sticky .btn { font-size: 15px; padding-inline: 10px; } }
     @media (max-width: 350px) { .home2 .brand { font-size: 16px; gap: 6px; } .home2 .top nav { gap: 4px; } .home2 .top .btn.sm { padding-inline: 8px; font-size: 12px; }
       .chip { max-width: 62%; right: 4%; padding: 10px 12px; gap: 8px; } .chip svg { width: 28px; height: 28px; padding: 5px; } .ring small { font-size: 10px; } .home2 .sticky .btn { font-size: 13px; } }
@@ -432,7 +443,20 @@
             <li><a href="/sv/" hreflang="sv" lang="sv">Svenska</a></li>
           </ul>
         </details>
-        <a class="btn sm" href="#get">Prenesi aplikacijo</a>
+        <a class="hide-sm signin" href="https://app.calcalou.com/">Prijava</a>
+        <a class="btn sm get-direct" data-store="ios" href="https://apps.apple.com/app/apple-store/id6757434158?pt=128407090&amp;ct=web-site&amp;mt=8">Prenesi aplikacijo</a>
+        <a class="btn sm get-direct" data-store="android" href="https://play.google.com/store/apps/details?id=com.khrolovich.calorietracker&amp;referrer=utm_source%3Dcalcalou.com%26utm_medium%3Dreferral%26utm_campaign%3Dweb-site">Prenesi aplikacijo</a>
+        <details class="get">
+          <summary class="btn sm">Prenesi aplikacijo</summary>
+          <div class="get-panel">
+            <img src="/assets/qr/site.svg" alt="" width="148" height="148" loading="lazy" data-get-qr>
+            <p>Skenirajte s kamero telefona</p>
+            <div class="stores">
+  <a data-store="ios" href="https://apps.apple.com/app/apple-store/id6757434158?pt=128407090&amp;ct=web-site&amp;mt=8"><img src="/assets/img/badge-app-store-en.svg" alt="Prenesi v App Store" width="150" height="50" loading="lazy"></a>
+  <a data-store="android" href="https://play.google.com/store/apps/details?id=com.khrolovich.calorietracker&amp;referrer=utm_source%3Dcalcalou.com%26utm_medium%3Dreferral%26utm_campaign%3Dweb-site"><img src="/assets/img/badge-google-play-en-50.webp" srcset="/assets/img/badge-google-play-en-50.webp 1x, /assets/img/badge-google-play-en-100.webp 2x" alt="Prenesi v Google Play" width="168" height="50" loading="lazy"></a>
+</div>
+          </div>
+        </details>
       </nav>
     </div>
   </header>
@@ -568,7 +592,7 @@
           <details><summary>Ali lahko Calcalou spremlja beljakovine?</summary><p>Da. Zapiši beljakovine ob vsakem vnosu, nastavi dnevni cilj glede na telesno težo ali vpiši svojega in ga spremljaj ob kalorijah. Skeniranje fotografij z UI oceni beljakovine, maščobe in ogljikove hidrate za vsako živilo; črtne kode in ročni vnosi so brezplačni. Ocene so lahko napačne, zato preveri deklaracije, ko je pomembno.</p></details>
           <details><summary>Kdo je Lou?</summary><p>Lou je majhen lik, ki živi v aplikaciji. Lou se odzove na to, kar zapišeš, praznuje tvoje nize in te nežno spodbudi, ko izpustiš dan.</p></details>
           <details><summary>Kako natančne so ocene s fotografij?</summary><p>Skeniranje fotografij da hitro oceno, ne laboratorijske meritve. Vse vrednosti kalorij v Calcalou so ocene. Gre za aplikacijo za dobro počutje, ne za medicinski pripomoček: pred večjimi spremembami prehrane se posvetuj z zdravnikom ali kliničnim dietetikom.</p></details>
-          <details><summary>Na katerih napravah deluje?</summary><p>iPhone, iPad in telefoni Android. Nadaljuj z Apple (iPhone in iPad), Google ali e-pošto in tvoj dnevnik, nizi in ravni se sinhronizirajo med napravami.</p></details>
+          <details><summary>Na katerih napravah deluje?</summary><p>iPhone, iPad in telefoni Android. Nadaljuj z Apple (iPhone in iPad), Google ali e-pošto in tvoj dnevnik, nizi in ravni se sinhronizirajo med napravami. <a href="https://app.calcalou.com/">Vaš dnevnik in statistika Calcalou v brskalniku.</a></p></details>
           <details><summary>Kaj se zgodi z mojimi podatki?</summary><p>Tvoj prehranski dnevnik so tvoji podatki in se nikoli ne prodaja. Svoj račun in vse njegove podatke lahko kadar koli izbrišeš. <a href="/delete-account/">Kako izbrisati račun</a></p></details>
         </div>
         <p class="faq-more"><a href="/sl/kaj-je-calcalou/">Kaj je Calcalou? Števec kalorij in beljakovin</a></p>
@@ -591,6 +615,7 @@
   <footer>
     <div class="wrap">
       <ul>
+        <li><a href="https://app.calcalou.com/">Prijava</a></li>
         <li><a href="/privacy/">Pravilnik o zasebnosti</a></li>
         <li><a href="/sl/terms/">Pogoji uporabe</a></li>
         <li><a href="/support/">Podpora</a></li>

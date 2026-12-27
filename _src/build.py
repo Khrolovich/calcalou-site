@@ -19,6 +19,7 @@ from locales import extra_locales, prefix
 SRC = Path(__file__).resolve().parent
 SITE = SRC.parent
 BASE = "https://calcalou.com"
+WEB_APP = "https://app.calcalou.com/"
 
 # code, path, native name, og:locale, Google Play badge code, thousands separator
 LOCALES = [
@@ -201,6 +202,7 @@ CHANNELS = {"web": ("calcalou.com", "referral"), "yt": ("youtube", "social"), "t
             "cr": ("creator", "social"), "links": ("linkinbio", "social"), "share": ("app-share", "referral"),
             "invite": ("app-invite", "referral"), "doctor": ("doctor", "referral")}
 LANDING_CT = "web-site"
+LANDING_QR = "site"  # /go/<channel>/ behind the QR code in the header's "Get the app" panel
 CF_BEACON_TOKEN = "33026263bdf1424baea5e0156865abde"
 APP_EVENTS = {"new_year_2027": "iae-newyear"}
 STATIC_PAGES = ("links/index.html", "i/index.html", "press/index.html", "404.html")
@@ -298,6 +300,7 @@ def render_all():
                       trim_blocks=False, lstrip_blocks=False)
     env.globals["analytics"] = Markup(analytics_block())
     env.globals["og_image"] = og_image
+    env.globals["web_app"] = WEB_APP
     env.globals["terms_path"] = TERMS_PATHS.get
     env.globals["about"] = lambda code: acquisition.PRODUCT[code]
     env.filters["md_links"] = md_links
@@ -491,7 +494,7 @@ def go_pages(env, t, gp_w):
         url = f"{BASE}/go/{channel}/"
         pages[SITE / "go" / channel / "index.html"] = template.render(
             t=t, gp_w=gp_w, ct=ct, links=store_links(ct), qr=qr_svg(url, channel))
-        if ct.startswith("ai_"):
+        if ct.startswith("ai_") or channel == LANDING_QR:
             pages[SITE / "assets" / "qr" / f"{channel}.svg"] = str(qr_svg(url, channel)) + "\n"
     pages[SITE / "app" / "index.html"] = template.render(
         t=t, gp_w=gp_w, ct="web-app", links=store_links("web-app"), qr=qr_svg(f"{BASE}/app/", "app"),

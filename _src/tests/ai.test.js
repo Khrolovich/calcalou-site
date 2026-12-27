@@ -77,6 +77,23 @@ test('AI visit rewrites stores and internal navigation without redirecting the a
   assert.equal(redirects, 0);
 });
 
+test('AI visit swaps the header QR code for the assistant\'s smart link; other visits keep the site one', () => {
+  const run = (search) => {
+    const qr = { src: '/assets/qr/site.svg' };
+    const doc = { referrer: '', documentElement: { setAttribute() {} }, querySelectorAll: () => [],
+      querySelector: (selector) => (selector === '[data-get-qr]' ? qr : null) };
+    L.init(doc, { URLSearchParams, URL, location: { href: 'https://calcalou.com/' + search, search, pathname: '/' },
+      navigator: { userAgent: 'Macintosh' } });
+    return qr.src;
+  };
+  assert.equal(run('?utm_source=perplexity'), '/assets/qr/ai-perplexity.svg');
+  assert.equal(run('?utm_source=newsletter'), '/assets/qr/site.svg');
+  assert.equal(run(''), '/assets/qr/site.svg');
+  for (const assistant of L.AI_ASSISTANTS) {
+    assert.ok(fs.existsSync(`${__dirname}/../../assets/qr/ai-${assistant}.svg`), assistant);
+  }
+});
+
 test('ordinary calculator and food visits preserve the page campaign', () => {
   const stores = [{href: L.storeLinks('web-food-egg-pl').ios, getAttribute: () => 'ios'}, {getAttribute: () => 'android'}];
   const doc = {querySelectorAll: () => stores, querySelector: (sel) => sel === '[data-store="ios"]' ? stores[0] : null,

@@ -369,9 +369,20 @@
     .chip em { font-style: normal; font-size: 13px; font-weight: 800; color: #166534; margin-top: 4px; }
 
     .home2 .brand, .home2 .top .btn.sm, .home2 .lang li a { min-height: 44px; display: flex; align-items: center; }
+    .get { position: relative; }
+    .get summary { list-style: none; cursor: pointer; }
+    .get summary::-webkit-details-marker { display: none; }
+    .get-panel { position: absolute; right: 0; top: 56px; width: 236px; padding: 18px 16px 16px; background: #fff; border-radius: 20px; box-shadow: var(--shadow); text-align: center; }
+    .get-panel > img { width: 148px; height: 148px; margin: 0 auto; }
+    .get-panel p { margin: 6px 0 14px; font-size: 14px; line-height: 1.3; color: var(--text-2); }
+    .get-panel .stores { flex-direction: column; align-items: center; gap: 8px; }
+    .get-panel .stores img { height: 44px; }
+    .home2 .top .btn.get-direct, [data-platform="ios"] .get, [data-platform="android"] .get { display: none; }
+    [data-platform="ios"] .home2 .top .get-direct[data-store="ios"], [data-platform="android"] .home2 .top .get-direct[data-store="android"] { display: flex; }
     .home2 footer a { min-height: 44px; min-width: 44px; display: inline-flex; align-items: center; }
     .home2 .brand { flex: none; }
     @media (min-width: 701px) { .home2 .top nav > a.hide-sm { min-height: 44px; min-width: 44px; display: inline-flex; align-items: center; justify-content: center; } }
+    @media (max-width: 959px) { .home2 .top nav > a.signin { display: none; } }
     @media (max-width: 400px) { .home2 .brand { font-size: 18px; gap: 8px; } .home2 .brand img { width: 30px; height: 30px; } .home2 .top nav { gap: 8px; } .home2 .top .btn.sm { padding-inline: 11px; font-size: 13px; } .home2 .lang summary { padding-inline: 4px; } .home2 .sticky .btn { font-size: 15px; padding-inline: 10px; } }
     @media (max-width: 350px) { .home2 .brand { font-size: 16px; gap: 6px; } .home2 .top nav { gap: 4px; } .home2 .top .btn.sm { padding-inline: 8px; font-size: 12px; }
       .chip { max-width: 62%; right: 4%; padding: 10px 12px; gap: 8px; } .chip svg { width: 28px; height: 28px; padding: 5px; } .ring small { font-size: 10px; } .home2 .sticky .btn { font-size: 13px; } }
@@ -432,7 +443,20 @@
             <li><a href="/sv/" hreflang="sv" lang="sv">Svenska</a></li>
           </ul>
         </details>
-        <a class="btn sm" href="#get">Download de app</a>
+        <a class="hide-sm signin" href="https://app.calcalou.com/">Inloggen</a>
+        <a class="btn sm get-direct" data-store="ios" href="https://apps.apple.com/app/apple-store/id6757434158?pt=128407090&amp;ct=web-site&amp;mt=8">Download de app</a>
+        <a class="btn sm get-direct" data-store="android" href="https://play.google.com/store/apps/details?id=com.khrolovich.calorietracker&amp;referrer=utm_source%3Dcalcalou.com%26utm_medium%3Dreferral%26utm_campaign%3Dweb-site">Download de app</a>
+        <details class="get">
+          <summary class="btn sm">Download de app</summary>
+          <div class="get-panel">
+            <img src="/assets/qr/site.svg" alt="" width="148" height="148" loading="lazy" data-get-qr>
+            <p>Scan met de camera van je telefoon</p>
+            <div class="stores">
+  <a data-store="ios" href="https://apps.apple.com/app/apple-store/id6757434158?pt=128407090&amp;ct=web-site&amp;mt=8"><img src="/assets/img/badge-app-store-en.svg" alt="Download in de App Store" width="150" height="50" loading="lazy"></a>
+  <a data-store="android" href="https://play.google.com/store/apps/details?id=com.khrolovich.calorietracker&amp;referrer=utm_source%3Dcalcalou.com%26utm_medium%3Dreferral%26utm_campaign%3Dweb-site"><img src="/assets/img/badge-google-play-en-50.webp" srcset="/assets/img/badge-google-play-en-50.webp 1x, /assets/img/badge-google-play-en-100.webp 2x" alt="Ontdek het op Google Play" width="168" height="50" loading="lazy"></a>
+</div>
+          </div>
+        </details>
       </nav>
     </div>
   </header>
@@ -568,7 +592,7 @@
           <details><summary>Kan Calcalou eiwit bijhouden?</summary><p>Ja. Log eiwit bij elke invoer, stel een dagdoel in op basis van je lichaamsgewicht of vul je eigen doel in, en zie het naast je calorieën. AI-fotoscans schatten eiwit, vet en koolhydraten per product; barcodes en handmatige invoer zijn gratis. Schattingen kunnen afwijken, dus kijk op het etiket als het ertoe doet.</p></details>
           <details><summary>Wie is Lou?</summary><p>Lou is het figuurtje dat in de app woont. Lou reageert op wat je logt, viert je reeksen en geeft je een zacht duwtje als je een dag overslaat.</p></details>
           <details><summary>Hoe nauwkeurig zijn de schattingen van foto&#39;s?</summary><p>Een fotoscan geeft een snelle schatting, geen laboratoriummeting. Alle caloriewaarden in Calcalou zijn schattingen. Het is een wellness-app, geen medisch hulpmiddel: overleg met een arts of diëtist voordat je je eetpatroon flink verandert.</p></details>
-          <details><summary>Op welke apparaten werkt het?</summary><p>iPhone, iPad en Android-telefoons. Ga verder met Apple (iPhone en iPad), Google of e-mail, en je dagboek, reeksen en levels synchroniseren tussen je apparaten.</p></details>
+          <details><summary>Op welke apparaten werkt het?</summary><p>iPhone, iPad en Android-telefoons. Ga verder met Apple (iPhone en iPad), Google of e-mail, en je dagboek, reeksen en levels synchroniseren tussen je apparaten. <a href="https://app.calcalou.com/">Je Calcalou-dagboek en statistieken in de browser.</a></p></details>
           <details><summary>Wat gebeurt er met mijn gegevens?</summary><p>Je eetdagboek is van jou en wordt nooit verkocht. Je kunt je account en alle bijbehorende gegevens op elk moment verwijderen. <a href="/delete-account/">Zo verwijder je je account</a></p></details>
         </div>
         <p class="faq-more"><a href="/nl/wat-is-calcalou/">Wat is Calcalou? Calorie- en eiwitteller</a></p>
@@ -591,6 +615,7 @@
   <footer>
     <div class="wrap">
       <ul>
+        <li><a href="https://app.calcalou.com/">Inloggen</a></li>
         <li><a href="/privacy/">Privacybeleid</a></li>
         <li><a href="/nl/terms/">Gebruiksvoorwaarden</a></li>
         <li><a href="/support/">Support</a></li>
